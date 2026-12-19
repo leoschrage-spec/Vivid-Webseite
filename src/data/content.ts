@@ -6,7 +6,7 @@ export const site = {
   slogan: 'Dein Leben, dein Erfolg, dein Tempo.',
   title: 'Vivid – Dein Leben, dein Erfolg, dein Tempo.',
   description:
-    'Vivid ist dein Partner im Door-to-Door-Vertrieb für Telekommunikation. Wir suchen Vertriebstalente und Projektpartner, die mit uns wachsen wollen.',
+    'Vivid ist dein Partner im Door-to-Door-Vertrieb für Telekommunikations- und Energieprodukte. Wir suchen Vertriebstalente und Projektpartner, die mit uns wachsen wollen.',
   email: 'hallo@vivid.example',
   jobsEmail: 'karriere@vivid.example',
   phone: '+49 000 0000000',
@@ -21,11 +21,11 @@ export const nav = [
 ];
 
 export const hero = {
-  eyebrow: 'Door-to-Door-Vertrieb · Telekommunikation',
+  eyebrow: 'Door-to-Door-Vertrieb · Telekommunikation & Energie',
   headline: 'Dein Leben, dein Erfolg,',
   highlight: 'dein Tempo.',
   text:
-    'Wir bringen Glasfaser, Internet und Mobilfunk persönlich an die Haustür – mit motivierten Teams und klaren Ergebnissen. Ob als Vertriebstalent oder Projektpartner: Wachse mit uns.',
+    'Wir bringen Glasfaser, Internet, Mobilfunk, Strom und Gas persönlich an die Haustür – mit motivierten Teams und klaren Ergebnissen. Ob als Vertriebstalent oder Projektpartner: Wachse mit uns.',
   primaryCta: { label: 'Jetzt bewerben', href: '#karriere' },
   secondaryCta: { label: 'Partner werden', href: '#partner' },
 };
@@ -54,9 +54,9 @@ export const partner = {
   eyebrow: 'Für Projektpartner',
   headline: 'Ihr Vertriebspartner an der Haustür',
   text:
-    'Wir vermarkten Telekommunikationsprodukte direkt beim Endkunden – schnell, zuverlässig und mit messbaren Ergebnissen. Gemeinsam bringen wir Ihre Projekte in die Fläche.',
+    'Wir vermarkten Telekommunikations- und Energieprodukte direkt beim Endkunden – schnell, zuverlässig und mit messbaren Ergebnissen. Gemeinsam bringen wir Ihre Projekte in die Fläche.',
   services: [
-    { icon: '◆', title: 'Flächenvermarktung', text: 'Gezielte Vermarktung in Ausbau- und Bestandsgebieten, z. B. für Glasfaser-Projekte.' },
+    { icon: '◆', title: 'Flächenvermarktung', text: 'Gezielte Vermarktung in Ausbau- und Bestandsgebieten, z. B. für Glasfaser-Ausbau oder Strom- und Gastarife.' },
     { icon: '●', title: 'Geschulte Teams', text: 'Erfahrene, produktgeschulte Vertriebsteams, die Ihre Marke professionell vertreten.' },
     { icon: '▲', title: 'Transparentes Reporting', text: 'Regelmäßige Auswertungen zu Abschlüssen, Quoten und Gebietsfortschritt.' },
     { icon: '✓', title: 'Qualität & Compliance', text: 'Saubere Auftragsqualität und Einhaltung aller rechtlichen Vorgaben.' },
