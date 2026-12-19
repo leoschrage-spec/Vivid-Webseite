@@ -1,53 +1,87 @@
 // Alle Texte der Webseite an einem Ort.
-// Platzhalter (mit [eckigen Klammern]) durch echte Inhalte ersetzen.
+// Platzhalter (mit [eckigen Klammern]) durch echte Angaben ersetzen.
 
 export const site = {
   name: 'Vivid',
-  title: 'Vivid – [Kurzer Claim, z. B. „Ideen, die leuchten“]',
-  description: '[Ein bis zwei Sätze, was Vivid anbietet – erscheint bei Google.]',
+  slogan: 'Dein Leben, dein Erfolg, dein Tempo.',
+  title: 'Vivid – Dein Leben, dein Erfolg, dein Tempo.',
+  description:
+    'Vivid ist dein Partner im Door-to-Door-Vertrieb für Telekommunikation. Wir suchen Vertriebstalente und Projektpartner, die mit uns wachsen wollen.',
   email: 'hallo@vivid.example',
+  jobsEmail: 'karriere@vivid.example',
   phone: '+49 000 0000000',
   address: '[Straße Nr.], [PLZ Ort]',
 };
 
 export const nav = [
-  { label: 'Leistungen', href: '#leistungen' },
+  { label: 'Karriere', href: '#karriere' },
+  { label: 'Für Partner', href: '#partner' },
   { label: 'Über uns', href: '#ueber-uns' },
-  { label: 'Ablauf', href: '#ablauf' },
   { label: 'Kontakt', href: '#kontakt' },
 ];
 
 export const hero = {
-  eyebrow: '[Branche / Ort]',
-  headline: 'Wir machen Ihre Ideen',
-  highlight: '[lebendig].',
-  text: '[Ein kurzer Absatz, der erklärt, was Vivid macht und für wen.]',
-  primaryCta: { label: 'Kontakt aufnehmen', href: '#kontakt' },
-  secondaryCta: { label: 'Leistungen ansehen', href: '#leistungen' },
+  eyebrow: 'Door-to-Door-Vertrieb · Telekommunikation',
+  headline: 'Dein Leben, dein Erfolg,',
+  highlight: 'dein Tempo.',
+  text:
+    'Wir bringen Glasfaser, Internet und Mobilfunk persönlich an die Haustür – mit motivierten Teams und klaren Ergebnissen. Ob als Vertriebstalent oder Projektpartner: Wachse mit uns.',
+  primaryCta: { label: 'Jetzt bewerben', href: '#karriere' },
+  secondaryCta: { label: 'Partner werden', href: '#partner' },
 };
 
-export const services = [
-  { icon: '✦', title: '[Leistung 1]', text: '[Kurze Beschreibung der Leistung und des Nutzens für Kund:innen.]' },
-  { icon: '◆', title: '[Leistung 2]', text: '[Kurze Beschreibung der Leistung und des Nutzens für Kund:innen.]' },
-  { icon: '●', title: '[Leistung 3]', text: '[Kurze Beschreibung der Leistung und des Nutzens für Kund:innen.]' },
-];
+// ---------- Karriere ----------
+export const career = {
+  eyebrow: 'Karriere',
+  headline: 'Starte bei Vivid durch',
+  text:
+    'Du bist kommunikativ, packst gerne an und willst selbst bestimmen, wie viel du verdienst? Dann bist du bei uns richtig – auch als Quereinsteiger:in.',
+  benefits: [
+    { icon: '€', title: 'Leistungsgerechte Vergütung', text: 'Dein Einsatz zahlt sich aus – mit attraktiven Provisionen ohne Obergrenze.' },
+    { icon: '◷', title: 'Flexible Zeiteinteilung', text: 'Du bestimmst dein Tempo und gestaltest deine Arbeitszeit mit.' },
+    { icon: '✦', title: 'Einarbeitung & Coaching', text: 'Professionelle Schulungen und erfahrene Teamleiter:innen an deiner Seite.' },
+    { icon: '↗', title: 'Aufstiegschancen', text: 'Vom Vertrieb zur Teamleitung – bei uns zählt Leistung, nicht der Lebenslauf.' },
+  ],
+  jobs: [
+    { title: 'Vertriebsmitarbeiter:in Door-to-Door', type: '[Vollzeit / Teilzeit]', location: '[Region]' },
+    { title: 'Teamleiter:in Vertrieb', type: '[Vollzeit]', location: '[Region]' },
+    { title: 'Selbstständige:r Handelsvertreter:in', type: 'Freiberuflich', location: '[Bundesweit]' },
+  ],
+};
 
+// ---------- Projektpartner ----------
+export const partner = {
+  eyebrow: 'Für Projektpartner',
+  headline: 'Ihr Vertriebspartner an der Haustür',
+  text:
+    'Wir vermarkten Telekommunikationsprodukte direkt beim Endkunden – schnell, zuverlässig und mit messbaren Ergebnissen. Gemeinsam bringen wir Ihre Projekte in die Fläche.',
+  services: [
+    { icon: '◆', title: 'Flächenvermarktung', text: 'Gezielte Vermarktung in Ausbau- und Bestandsgebieten, z. B. für Glasfaser-Projekte.' },
+    { icon: '●', title: 'Geschulte Teams', text: 'Erfahrene, produktgeschulte Vertriebsteams, die Ihre Marke professionell vertreten.' },
+    { icon: '▲', title: 'Transparentes Reporting', text: 'Regelmäßige Auswertungen zu Abschlüssen, Quoten und Gebietsfortschritt.' },
+    { icon: '✓', title: 'Qualität & Compliance', text: 'Saubere Auftragsqualität und Einhaltung aller rechtlichen Vorgaben.' },
+  ],
+  cta: { label: 'Projekt anfragen', href: '#kontakt' },
+};
+
+// ---------- Über uns ----------
 export const about = {
   headline: 'Über Vivid',
   text: [
-    '[Wer steckt hinter Vivid? Gründungsgeschichte, Werte, was euch unterscheidet.]',
-    '[Zweiter Absatz: Erfahrung, Team, Region.]',
+    'Vivid steht für Energie, Ehrgeiz und echtes Miteinander. Wir sind ein Vertriebsteam, das an persönliche Beratung glaubt – direkt, ehrlich und auf Augenhöhe.',
+    '[Ergänzen: Gründungsjahr, Standort(e), Regionen, in denen ihr aktiv seid.]',
   ],
   stats: [
-    { value: '[10+]', label: 'Jahre Erfahrung' },
-    { value: '[100+]', label: 'Projekte' },
-    { value: '[100 %]', label: 'Leidenschaft' },
+    { value: '[XX]', label: 'Vertriebspartner:innen' },
+    { value: '[XX.XXX]', label: 'Haushalte erreicht' },
+    { value: '[X]', label: 'Regionen' },
   ],
 };
 
+// ---------- Bewerbungsablauf ----------
 export const steps = [
-  { title: 'Kennenlernen', text: 'Wir besprechen Ihre Ziele in einem kostenlosen Erstgespräch.' },
-  { title: 'Konzept', text: '[Was passiert in Schritt 2?]' },
-  { title: 'Umsetzung', text: '[Was passiert in Schritt 3?]' },
-  { title: 'Begleitung', text: '[Was passiert danach?]' },
+  { title: 'Bewerben', text: 'Schick uns eine kurze Nachricht – ein Lebenslauf ist kein Muss.' },
+  { title: 'Kennenlernen', text: 'Im persönlichen Gespräch klären wir deine Fragen und Ziele.' },
+  { title: 'Einarbeitung', text: 'Du lernst Produkte, Gesprächsführung und dein Team kennen.' },
+  { title: 'Durchstarten', text: 'Mit Coaching an deiner Seite gehst du in dein erstes Gebiet.' },
 ];

@@ -1,6 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { site, hero, services, about, steps } from '../data/content';
+import { site, hero, career, partner, about, steps } from '../data/content';
+
+const applyMail = `mailto:${site.jobsEmail}?subject=${encodeURIComponent('Bewerbung bei Vivid')}`;
+const partnerMail = `mailto:${site.email}?subject=${encodeURIComponent('Projektanfrage')}`;
 ---
 <Layout>
   <!-- Hero -->
@@ -10,20 +13,63 @@ import { site, hero, services, about, steps } from '../data/content';
       <p class="eyebrow">{hero.eyebrow}</p>
       <h1>{hero.headline} <span class="gradient-text">{hero.highlight}</span></h1>
       <p class="lead">{hero.text}</p>
-      <div class="hero__ctas">
+      <div class="ctas">
         <a class="btn btn--primary" href={hero.primaryCta.href}>{hero.primaryCta.label}</a>
         <a class="btn btn--ghost" href={hero.secondaryCta.href}>{hero.secondaryCta.label}</a>
       </div>
     </div>
   </section>
 
-  <!-- Leistungen -->
-  <section id="leistungen" class="section section--alt">
+  <!-- Karriere -->
+  <section id="karriere" class="section section--alt">
     <div class="container">
-      <p class="eyebrow">Leistungen</p>
-      <h2>Was wir für Sie tun</h2>
-      <div class="grid services">
-        {services.map((s) => (
+      <p class="eyebrow">{career.eyebrow}</p>
+      <h2>{career.headline}</h2>
+      <p class="lead">{career.text}</p>
+      <div class="grid cards">
+        {career.benefits.map((b) => (
+          <article class="card">
+            <span class="icon gradient-text" aria-hidden="true">{b.icon}</span>
+            <h3>{b.title}</h3>
+            <p>{b.text}</p>
+          </article>
+        ))}
+      </div>
+
+      <h3 class="subhead">Offene Stellen</h3>
+      <ul class="jobs">
+        {career.jobs.map((job) => (
+          <li class="job card">
+            <div>
+              <h4>{job.title}</h4>
+              <p>{job.type} · {job.location}</p>
+            </div>
+            <a class="btn btn--ghost" href={`mailto:${site.jobsEmail}?subject=${encodeURIComponent('Bewerbung: ' + job.title)}`}>Bewerben</a>
+          </li>
+        ))}
+      </ul>
+
+      <h3 class="subhead">Dein Weg zu Vivid</h3>
+      <ol class="grid steps">
+        {steps.map((step, i) => (
+          <li class="card">
+            <span class="step-no gradient-text">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Projektpartner -->
+  <section id="partner" class="section">
+    <div class="container">
+      <p class="eyebrow">{partner.eyebrow}</p>
+      <h2>{partner.headline}</h2>
+      <p class="lead">{partner.text}</p>
+      <div class="grid cards">
+        {partner.services.map((s) => (
           <article class="card">
             <span class="icon gradient-text" aria-hidden="true">{s.icon}</span>
             <h3>{s.title}</h3>
@@ -31,11 +77,14 @@ import { site, hero, services, about, steps } from '../data/content';
           </article>
         ))}
       </div>
+      <div class="ctas">
+        <a class="btn btn--primary" href={partner.cta.href}>{partner.cta.label}</a>
+      </div>
     </div>
   </section>
 
   <!-- Über uns -->
-  <section id="ueber-uns" class="section">
+  <section id="ueber-uns" class="section section--alt">
     <div class="container about">
       <div>
         <p class="eyebrow">Über uns</p>
@@ -53,34 +102,21 @@ import { site, hero, services, about, steps } from '../data/content';
     </div>
   </section>
 
-  <!-- Ablauf -->
-  <section id="ablauf" class="section section--alt">
-    <div class="container">
-      <p class="eyebrow">Ablauf</p>
-      <h2>So arbeiten wir zusammen</h2>
-      <ol class="grid steps">
-        {steps.map((step, i) => (
-          <li class="card">
-            <span class="step-no gradient-text">{String(i + 1).padStart(2, '0')}</span>
-            <h3>{step.title}</h3>
-            <p>{step.text}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
   <!-- Kontakt -->
   <section id="kontakt" class="section">
     <div class="container contact card">
       <div>
         <p class="eyebrow">Kontakt</p>
-        <h2>Lassen Sie uns <span class="gradient-text">sprechen</span>.</h2>
-        <p class="lead">Schreiben Sie uns oder rufen Sie an – wir melden uns innerhalb von 24 Stunden.</p>
-        <a class="btn btn--primary" href={`mailto:${site.email}`}>E-Mail schreiben</a>
+        <h2>Bereit für den <span class="gradient-text">nächsten Schritt</span>?</h2>
+        <p class="lead">Ob Bewerbung oder Projektanfrage – wir melden uns schnellstmöglich bei dir.</p>
+        <div class="ctas">
+          <a class="btn btn--primary" href={applyMail}>Bewerbung senden</a>
+          <a class="btn btn--ghost" href={partnerMail}>Projekt anfragen</a>
+        </div>
       </div>
       <ul class="contact__list">
-        <li><strong>E-Mail</strong><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><strong>Karriere</strong><a href={`mailto:${site.jobsEmail}`}>{site.jobsEmail}</a></li>
+        <li><strong>Partner & Allgemein</strong><a href={`mailto:${site.email}`}>{site.email}</a></li>
         <li><strong>Telefon</strong><a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></li>
         <li><strong>Adresse</strong><span>{site.address}</span></li>
       </ul>
@@ -92,11 +128,19 @@ import { site, hero, services, about, steps } from '../data/content';
   .hero { position: relative; overflow: hidden; padding-block: clamp(6rem, 16vw, 11rem); }
   .hero__glow { position: absolute; inset: -30% -10% auto auto; width: 60vw; aspect-ratio: 1; background: var(--gradient); filter: blur(120px); opacity: .28; border-radius: 50%; }
   .hero__inner { position: relative; }
-  .hero__ctas { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
 
-  .services { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 2.5rem; }
+  .cards { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 2.5rem; }
   .icon { font-size: 2rem; display: block; margin-bottom: 1rem; }
   .card p { color: var(--muted); margin: 0; }
+  .subhead { font-size: 1.5rem; margin-top: 4rem; }
+
+  .jobs { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 1rem; }
+  .job { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 1.5rem 2rem; }
+  .job h4 { margin: 0 0 .25rem; font-size: 1.15rem; }
+
+  .steps { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); list-style: none; padding: 0; margin: 1.5rem 0 0; }
+  .step-no { font-size: 1.75rem; font-weight: 800; display: block; margin-bottom: .75rem; }
 
   .about { display: grid; gap: 3rem; grid-template-columns: 1.3fr 1fr; align-items: center; }
   .stats { display: grid; gap: 1rem; margin: 0; }
@@ -104,11 +148,7 @@ import { site, hero, services, about, steps } from '../data/content';
   .stats dt { color: var(--muted); }
   .stats dd { margin: 0; font-size: 2.25rem; font-weight: 800; }
 
-  .steps { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); list-style: none; padding: 0; margin: 2.5rem 0 0; }
-  .step-no { font-size: 1.75rem; font-weight: 800; display: block; margin-bottom: .75rem; }
-
   .contact { display: grid; gap: 3rem; grid-template-columns: 1.3fr 1fr; padding: clamp(2rem, 5vw, 4rem); }
-  .contact .btn { margin-top: .5rem; }
   .contact__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; align-content: center; }
   .contact__list li { display: grid; }
   .contact__list strong { font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }

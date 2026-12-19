@@ -3,7 +3,7 @@ import { site, nav } from '../data/content';
 ---
 <header class="header">
   <div class="container header__inner">
-    <a href="/" class="logo">{site.name}<span class="gradient-text">.</span></a>
+    <a href="/" class="logo" aria-label="Vivid – zur Startseite">{site.name}<span class="gradient-text">.</span></a>
     <nav aria-label="Hauptnavigation">
       <ul>
         {nav.map((item) => <li><a href={`/${item.href}`}>{item.label}</a></li>)}
