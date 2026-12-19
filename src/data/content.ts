@@ -42,10 +42,17 @@ export const career = {
     { icon: '✦', title: 'Einarbeitung & Coaching', text: 'Professionelle Schulungen und erfahrene Teamleiter:innen an deiner Seite.' },
     { icon: '↗', title: 'Aufstiegschancen', text: 'Vom Vertrieb zur Teamleitung – bei uns zählt Leistung, nicht der Lebenslauf.' },
   ],
+  // Bewährte Stellenbezeichnungen (Quelle: SHRS-Liste, Stand 17.10.2023)
   jobs: [
-    { title: 'Vertriebsmitarbeiter:in Door-to-Door', type: '[Vollzeit / Teilzeit]', location: '[Region]' },
-    { title: 'Teamleiter:in Vertrieb', type: '[Vollzeit]', location: '[Region]' },
-    { title: 'Selbstständige:r Handelsvertreter:in', type: 'Freiberuflich', location: '[Bundesweit]' },
+    { title: 'Kundenberater (m/w/d) im Außendienst', tags: ['Außendienst'] },
+    { title: 'Vertriebsmitarbeiter (m/w/d) in Festanstellung im Vertrieb', tags: ['Festanstellung'] },
+    { title: 'Außendienstmitarbeiter (m/w/d) im D2D als Quereinsteiger', tags: ['Door-to-Door', 'Quereinstieg'] },
+    { title: 'Mitarbeiter (m/w/d) im Vertrieb', tags: ['Vertrieb'] },
+    { title: 'Mitarbeiter im Vertrieb (m/w/d) – Quereinsteiger gesucht!', tags: ['Quereinstieg'] },
+    { title: 'Quereinsteiger Vertrieb (m/w/d)', tags: ['Quereinstieg'] },
+    { title: 'Quereinsteiger (m/w/d) im Direktvertrieb (Privatkunden)', tags: ['Direktvertrieb', 'Quereinstieg'] },
+    { title: 'Führungskraft im Vertrieb – Quereinstieg möglich', tags: ['Führung', 'Quereinstieg'] },
+    { title: 'Verkäufer im Direktvertrieb (Privatkunden) im Außendienst', tags: ['Direktvertrieb', 'Außendienst'] },
   ],
 };
 

@@ -42,7 +42,7 @@ const partnerMail = `mailto:${site.email}?subject=${encodeURIComponent('Projekta
           <li class="job card">
             <div>
               <h4>{job.title}</h4>
-              <p>{job.type} · {job.location}</p>
+              <ul class="tags">{job.tags.map((t) => <li>{t}</li>)}</ul>
             </div>
             <a class="btn btn--ghost" href={`mailto:${site.jobsEmail}?subject=${encodeURIComponent('Bewerbung: ' + job.title)}`}>Bewerben</a>
           </li>
@@ -137,7 +137,9 @@ const partnerMail = `mailto:${site.email}?subject=${encodeURIComponent('Projekta
 
   .jobs { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 1rem; }
   .job { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 1.5rem 2rem; }
-  .job h4 { margin: 0 0 .25rem; font-size: 1.15rem; }
+  .job h4 { margin: 0 0 .5rem; font-size: 1.1rem; }
+  .tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .tags li { font-size: .75rem; font-weight: 600; padding: .2rem .7rem; border-radius: 999px; background: #ffffff10; color: var(--muted); }
 
   .steps { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); list-style: none; padding: 0; margin: 1.5rem 0 0; }
   .step-no { font-size: 1.75rem; font-weight: 800; display: block; margin-bottom: .75rem; }
