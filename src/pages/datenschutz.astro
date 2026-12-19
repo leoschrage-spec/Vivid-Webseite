@@ -1,0 +1,18 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../data/content';
+---
+<Layout title={`Datenschutz – ${site.name}`}>
+  <section class="section">
+    <div class="container legal">
+      <h1>Datenschutzerklärung</h1>
+      <p>[Hier die vollständige Datenschutzerklärung einfügen – z. B. erstellt mit einem DSGVO-Generator. Sie muss den Hosting-Anbieter, Server-Logfiles und die Kontaktaufnahme per E-Mail abdecken.]</p>
+      <p><strong>Verantwortlich</strong><br />[Name / Firma]<br />{site.address}<br />{site.email}</p>
+      <p class="hint">Diese Seite verwendet keine Cookies, keine Tracking-Tools und lädt keine externen Schriftarten.</p>
+    </div>
+  </section>
+</Layout>
+<style>
+  .legal { max-width: 70ch; }
+  .hint { color: var(--muted); font-style: italic; }
+</style>

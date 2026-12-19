@@ -1,0 +1,21 @@
+---
+import { site } from '../data/content';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="container footer__inner">
+    <span>© {year} {site.name}</span>
+    <nav aria-label="Rechtliches">
+      <a href="/impressum">Impressum</a>
+      <a href="/datenschutz">Datenschutz</a>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .footer { border-top: 1px solid #ffffff10; padding-block: 2rem; color: var(--muted); font-size: .9rem; }
+  .footer__inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+  nav { display: flex; gap: 1.5rem; }
+  a { text-decoration: none; }
+  a:hover { color: var(--text); }
+</style>

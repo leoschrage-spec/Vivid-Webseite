@@ -1,0 +1,21 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../data/content';
+---
+<Layout title={`Impressum – ${site.name}`}>
+  <section class="section">
+    <div class="container legal">
+      <h1>Impressum</h1>
+      <p><strong>Angaben gemäß § 5 DDG</strong></p>
+      <p>[Vollständiger Name / Firma inkl. Rechtsform]<br />{site.address}</p>
+      <p><strong>Kontakt</strong><br />Telefon: {site.phone}<br />E-Mail: {site.email}</p>
+      <p><strong>Vertreten durch</strong><br />[Geschäftsführer:in / Inhaber:in]</p>
+      <p><strong>Registereintrag / USt-IdNr.</strong><br />[falls vorhanden]</p>
+      <p class="hint">Hinweis: Platzhalter – bitte rechtlich prüfen lassen oder einen Impressum-Generator nutzen.</p>
+    </div>
+  </section>
+</Layout>
+<style>
+  .legal { max-width: 70ch; }
+  .hint { color: var(--muted); font-style: italic; }
+</style>

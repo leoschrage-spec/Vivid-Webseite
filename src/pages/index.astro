@@ -1,0 +1,120 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site, hero, services, about, steps } from '../data/content';
+---
+<Layout>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="container hero__inner">
+      <p class="eyebrow">{hero.eyebrow}</p>
+      <h1>{hero.headline} <span class="gradient-text">{hero.highlight}</span></h1>
+      <p class="lead">{hero.text}</p>
+      <div class="hero__ctas">
+        <a class="btn btn--primary" href={hero.primaryCta.href}>{hero.primaryCta.label}</a>
+        <a class="btn btn--ghost" href={hero.secondaryCta.href}>{hero.secondaryCta.label}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Leistungen -->
+  <section id="leistungen" class="section section--alt">
+    <div class="container">
+      <p class="eyebrow">Leistungen</p>
+      <h2>Was wir für Sie tun</h2>
+      <div class="grid services">
+        {services.map((s) => (
+          <article class="card">
+            <span class="icon gradient-text" aria-hidden="true">{s.icon}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Über uns -->
+  <section id="ueber-uns" class="section">
+    <div class="container about">
+      <div>
+        <p class="eyebrow">Über uns</p>
+        <h2>{about.headline}</h2>
+        {about.text.map((t) => <p class="lead">{t}</p>)}
+      </div>
+      <dl class="stats">
+        {about.stats.map((s) => (
+          <div class="card">
+            <dt>{s.label}</dt>
+            <dd class="gradient-text">{s.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- Ablauf -->
+  <section id="ablauf" class="section section--alt">
+    <div class="container">
+      <p class="eyebrow">Ablauf</p>
+      <h2>So arbeiten wir zusammen</h2>
+      <ol class="grid steps">
+        {steps.map((step, i) => (
+          <li class="card">
+            <span class="step-no gradient-text">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Kontakt -->
+  <section id="kontakt" class="section">
+    <div class="container contact card">
+      <div>
+        <p class="eyebrow">Kontakt</p>
+        <h2>Lassen Sie uns <span class="gradient-text">sprechen</span>.</h2>
+        <p class="lead">Schreiben Sie uns oder rufen Sie an – wir melden uns innerhalb von 24 Stunden.</p>
+        <a class="btn btn--primary" href={`mailto:${site.email}`}>E-Mail schreiben</a>
+      </div>
+      <ul class="contact__list">
+        <li><strong>E-Mail</strong><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><strong>Telefon</strong><a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></li>
+        <li><strong>Adresse</strong><span>{site.address}</span></li>
+      </ul>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .hero { position: relative; overflow: hidden; padding-block: clamp(6rem, 16vw, 11rem); }
+  .hero__glow { position: absolute; inset: -30% -10% auto auto; width: 60vw; aspect-ratio: 1; background: var(--gradient); filter: blur(120px); opacity: .28; border-radius: 50%; }
+  .hero__inner { position: relative; }
+  .hero__ctas { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+
+  .services { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 2.5rem; }
+  .icon { font-size: 2rem; display: block; margin-bottom: 1rem; }
+  .card p { color: var(--muted); margin: 0; }
+
+  .about { display: grid; gap: 3rem; grid-template-columns: 1.3fr 1fr; align-items: center; }
+  .stats { display: grid; gap: 1rem; margin: 0; }
+  .stats .card { padding: 1.5rem 2rem; display: flex; flex-direction: column-reverse; }
+  .stats dt { color: var(--muted); }
+  .stats dd { margin: 0; font-size: 2.25rem; font-weight: 800; }
+
+  .steps { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); list-style: none; padding: 0; margin: 2.5rem 0 0; }
+  .step-no { font-size: 1.75rem; font-weight: 800; display: block; margin-bottom: .75rem; }
+
+  .contact { display: grid; gap: 3rem; grid-template-columns: 1.3fr 1fr; padding: clamp(2rem, 5vw, 4rem); }
+  .contact .btn { margin-top: .5rem; }
+  .contact__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; align-content: center; }
+  .contact__list li { display: grid; }
+  .contact__list strong { font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
+  .contact__list a { text-decoration: none; font-size: 1.1rem; }
+
+  @media (max-width: 800px) {
+    .about, .contact { grid-template-columns: 1fr; }
+  }
+</style>
