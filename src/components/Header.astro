@@ -8,7 +8,7 @@ import { site } from '../data/content';
 </header>
 
 <style>
-  .header { border-bottom: 1px solid var(--line); }
-  .header__inner { display: flex; align-items: center; justify-content: center; height: 4.5rem; }
-  .logo { font-family: var(--display); font-size: 1.9rem; text-transform: uppercase; letter-spacing: .04em; text-decoration: none; }
+  .header { position: sticky; top: 0; z-index: 30; background: rgba(0, 0, 0, .72); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(255, 255, 255, .08); }
+  .header__inner { display: flex; align-items: center; justify-content: center; height: 3rem; }
+  .logo { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em; text-decoration: none; }
 </style>

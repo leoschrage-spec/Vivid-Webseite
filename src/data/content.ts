@@ -21,7 +21,7 @@ export const calculator = {
   deals: { min: 2, max: 10, step: 1, default: 6, label: 'Abschlüsse pro Tag' },
   days: { min: 0, max: 25, step: 5, default: 15, label: 'Arbeitstage im Monat' },
   resultLabel: 'Deine mögliche Provision pro Monat',
-  disclaimer: 'Beispielrechnung für selbstständige Vertriebspartner. Individuelle Ergebnisse variieren.',
+  disclaimer: 'Beispielrechnung. Individuelle Ergebnisse variieren.',
 };
 
 // ---------- Ja/Nein-Frage ----------
@@ -92,7 +92,7 @@ export const faq: { title: string; items: { q: string; a: string; logo?: { src: 
     },
     {
       q: 'Wie werde ich bezahlt?',
-      a: 'Einmal im Monat – für jeden Abschluss, den du machst. Als selbstständiger Vertriebspartner bekommst du deine Provision direkt ausgezahlt.',
+      a: 'Einmal im Monat – für jeden Abschluss, den du machst. Deine Provision wird dir direkt ausgezahlt.',
     },
   ],
 };

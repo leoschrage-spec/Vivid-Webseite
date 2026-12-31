@@ -49,19 +49,19 @@ const initial = c.deals.default * c.days.default * c.commissionPerDeal;
 </script>
 
 <style>
-  .calc { border: 1px solid var(--line); background: var(--surface); padding: clamp(1.25rem, 4vw, 2rem); }
+  .calc { background: var(--surface); border-radius: var(--radius); padding: clamp(1.5rem, 5vw, 2.5rem); }
 
-  .calc__field { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: .75rem 1rem; margin-bottom: 1.75rem; }
-  .calc__field label, .calc__label { text-transform: uppercase; letter-spacing: .18em; font-size: .75rem; color: var(--muted); }
-  .calc__field output { font-size: 1.5rem; font-weight: 700; color: var(--accent); }
+  .calc__field { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: .9rem 1rem; margin-bottom: 2rem; }
+  .calc__field label, .calc__label { font-size: 1rem; font-weight: 500; color: var(--muted); }
+  .calc__field output { font-size: 1.35rem; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
   .calc__field input { grid-column: 1 / -1; }
 
-  input[type='range'] { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; margin: 0; background: linear-gradient(var(--accent), var(--accent)) 0 / var(--fill, 0%) 100% no-repeat, var(--line); cursor: pointer; }
-  input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; background: var(--accent); border: 4px solid #000; outline: 1px solid var(--accent); }
-  input[type='range']::-moz-range-thumb { width: 18px; height: 18px; border-radius: 0; background: var(--accent); border: 3px solid #000; }
+  input[type='range'] { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; margin: .5rem 0; border-radius: 999px; background: linear-gradient(var(--accent), var(--accent)) 0 / var(--fill, 0%) 100% no-repeat, #3a3a3c; cursor: pointer; }
+  input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; border-radius: 50%; background: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, .45), 0 0 0 .5px rgba(0, 0, 0, .1); }
+  input[type='range']::-moz-range-thumb { width: 28px; height: 28px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, .45); }
 
-  .calc__result { display: grid; gap: .25rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
-  .calc__result output { font-family: var(--display); font-size: clamp(3.5rem, 14vw, 5.5rem); line-height: 1.05; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .calc__result { display: grid; gap: .35rem; padding-top: 1.75rem; border-top: 1px solid var(--line); }
+  .calc__result output { font-size: clamp(3.25rem, 13vw, 5rem); font-weight: 700; letter-spacing: -0.045em; line-height: 1.05; color: var(--accent); font-variant-numeric: tabular-nums; }
 
-  .calc__note { margin: .9rem 0 0; font-size: .68rem; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); }
+  .calc__note { margin: 1rem 0 0; font-size: .8rem; color: var(--muted); text-align: center; }
 </style>
