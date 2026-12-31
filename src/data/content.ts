@@ -10,7 +10,7 @@ export const site = {
   email: 'hallo@vivid.example',
   jobsEmail: 'leoschrage905@gmail.com',
   // Adresse, an die das Bewerbungsformular gesendet wird (z. B. Formspree). Leer = Formular öffnet eine Mail.
-  formEndpoint: '',
+  formEndpoint: 'https://formsubmit.co/ajax/leoschrage905@gmail.com',
   phone: '+49 000 0000000',
   address: '[Straße Nr.], [PLZ Ort]',
 };
@@ -57,6 +57,12 @@ export const quiz = {
     submit: 'Absenden',
     privacy: 'Mit dem Absenden gilt unser',
     thanks: 'Danke. Wir rufen dich an.',
+    sending: 'Wird gesendet …',
+    failed: 'Senden hat nicht geklappt.',
+    failedHint: 'Schick uns deine Daten einfach per Mail an',
+    copy: 'Daten kopieren',
+    copied: 'Kopiert',
+    retry: 'Nochmal senden',
   },
 };
 

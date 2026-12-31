@@ -14,7 +14,7 @@ const [q3a, q3b] = split(quiz.years.question);
 const [q4a, q4b] = split(quiz.sold.question);
 const uid = 'q' + Math.random().toString(36).slice(2, 8);
 ---
-<div class="redbox" data-quiz data-endpoint={site.formEndpoint} data-email={site.jobsEmail}>
+<div class="redbox" data-quiz data-endpoint={site.formEndpoint} data-sending={fm.sending} data-copied={fm.copied}>
   <div class="step" data-step="1">
     <p class="q" data-type><span aria-hidden="true">&gt; </span>{q1a} <span class="nowrap">{q1b}{cursor && <span class="cursor" aria-hidden="true"></span>}</span></p>
     <div class="buttons">
@@ -78,6 +78,16 @@ const uid = 'q' + Math.random().toString(36).slice(2, 8);
   <div class="step" data-step="done" hidden>
     <p class="fact" data-type>{fm.thanks}</p>
   </div>
+
+  <div class="step" data-step="failed" hidden>
+    <p class="q"><span aria-hidden="true">&gt; </span>{fm.failed}</p>
+    <p class="hint">{fm.failedHint} <a href={`mailto:${site.jobsEmail}`}>{site.jobsEmail}</a>.</p>
+    <pre class="summary" data-summary></pre>
+    <div class="buttons buttons--stack">
+      <button type="button" data-copy>{fm.copy}</button>
+      <button type="button" data-retry>{fm.retry}</button>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -112,8 +122,12 @@ const uid = 'q' + Math.random().toString(36).slice(2, 8);
     picks.forEach((b) => b.setAttribute('aria-pressed', String(state.picks.includes(b.dataset.pick!))));
     const next = box.querySelector<HTMLButtonElement>('[data-next]');
     if (next) next.disabled = state.picks.length === 0;
+    const sum = box.querySelector<HTMLElement>('[data-summary]');
+    if (sum) sum.textContent = summary();
     if (focus) (now?.querySelector<HTMLElement>('input') ?? now)?.focus({ preventScroll: true });
   };
+  const summary = () =>
+    `Name: ${state.data.name ?? ''}\nTelefon: ${state.data.telefon ?? ''}\nE-Mail: ${state.data.email ?? ''}\n${state.answers.join(' · ')}`;
   const update = (from?: HTMLElement) => {
     save();
     boxes.forEach((b) => render(b, b === from));
@@ -158,19 +172,32 @@ const uid = 'q' + Math.random().toString(36).slice(2, 8);
       const then = form.querySelector<HTMLElement>('[data-then]')!.dataset.then!;
       if (then !== 'send') { go(box, then); return; }
       const payload = { ...state.data, antworten: state.answers.join(' · ') };
-      const endpoint = box.dataset.endpoint;
-      if (endpoint) {
-        try {
-          await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) });
-        } catch { /* trotzdem bestätigen */ }
-      } else {
-        const body = `Name: ${payload.name}\nTelefon: ${payload.telefon}\nE-Mail: ${payload.email}\n${payload.antworten}`;
-        location.href = `mailto:${box.dataset.email}?subject=${encodeURIComponent('Bewerbung – Rückruf')}&body=${encodeURIComponent(body)}`;
-      }
-      state.trail = [];
-      state.step = 'done';
+      const btn = form.querySelector<HTMLButtonElement>('.submit')!;
+      const label = btn.textContent;
+      btn.disabled = true; btn.textContent = box.dataset.sending ?? '…';
+      let sent = false;
+      try {
+        const res = await fetch(box.dataset.endpoint!, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ _subject: 'Neue Bewerbung über die Website', _template: 'table', ...payload }),
+        });
+        const json = await res.json().catch(() => ({}));
+        sent = res.ok && String(json.success) === 'true';
+      } catch { sent = false; }
+      btn.disabled = false; btn.textContent = label;
+      // Nur „Danke“ zeigen, wenn es wirklich angekommen ist
+      state.trail = sent ? [] : [...state.trail, { step: state.step, answers: state.answers.length }];
+      state.step = sent ? 'done' : 'failed';
       update(box);
     }));
+    box.querySelector('[data-copy]')?.addEventListener('click', async (e) => {
+      const b = e.currentTarget as HTMLButtonElement;
+      try { await navigator.clipboard.writeText(summary()); b.textContent = box.dataset.copied ?? 'OK'; } catch { /* Text steht oben zum Markieren */ }
+    });
+    box.querySelector('[data-retry]')?.addEventListener('click', () => {
+      state.trail.pop(); state.step = 'email'; update(box);
+    });
     render(box);
   });
 </script>
@@ -203,6 +230,10 @@ const uid = 'q' + Math.random().toString(36).slice(2, 8);
   .form input { width: 100%; min-height: 3.25rem; margin: 0 0 1.1rem; padding: 0 .9rem; background: #000; color: #fff; border: 0; border-radius: 0; font: inherit; font-size: 1.05rem; }
   .form input:focus-visible { outline: 3px solid #fff; outline-offset: 0; }
   .submit { width: 100%; margin-top: .4rem; }
+  .hint { margin: 0 0 1rem; font-size: .9rem; line-height: 1.5; }
+  .hint a { color: inherit; font-weight: 700; overflow-wrap: anywhere; }
+  .summary { margin: 0 0 1.25rem; padding: .9rem; background: rgba(0,0,0,.18); font: inherit; font-size: .85rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .submit:disabled { opacity: .6; cursor: wait; }
   .privacy { margin: .9rem 0 0; font-size: .7rem; }
   .privacy a { color: inherit; }
 
