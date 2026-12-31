@@ -15,7 +15,7 @@ const [q3a, q3b] = split(quiz.years.question);
 const [q4a, q4b] = split(quiz.sold.question);
 const uid = 'q' + Math.random().toString(36).slice(2, 8);
 ---
-<div class="redbox" data-quiz data-endpoint={site.formEndpoint} data-sending={fm.sending} data-copied={fm.copied}>
+<div class="redbox" data-quiz data-endpoint={site.formEndpoint} data-key={site.formKey} data-sending={fm.sending} data-copied={fm.copied}>
   <div class="step" data-step="1">
     <p class="q" data-type><span aria-hidden="true">&gt; </span>{q1a} <span class="nowrap">{q1b}{cursor && <span class="cursor" aria-hidden="true"></span>}</span></p>
     <div class="buttons">
@@ -201,7 +201,7 @@ const uid = 'q' + Math.random().toString(36).slice(2, 8);
         const res = await fetch(box.dataset.endpoint!, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ _subject: 'Neue Bewerbung über die Website', _template: 'table', ...payload }),
+          body: JSON.stringify({ access_key: box.dataset.key, subject: `Neue Bewerbung: ${state.data.name ?? ''}`, from_name: 'Vivid Website', ...payload }),
         });
         const json = await res.json().catch(() => ({}));
         sent = res.ok && String(json.success) === 'true';

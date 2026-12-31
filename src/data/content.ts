@@ -10,7 +10,9 @@ export const site = {
   email: 'hallo@vivid.example',
   jobsEmail: 'leoschrage905@gmail.com',
   // Adresse, an die das Bewerbungsformular gesendet wird (z. B. Formspree). Leer = Formular öffnet eine Mail.
-  formEndpoint: 'https://formsubmit.co/ajax/leoschrage905@gmail.com',
+  formEndpoint: 'https://api.web3forms.com/submit',
+  // Öffentlicher Web3Forms-Schlüssel (kein Passwort): legt fest, dass Bewerbungen an jobsEmail gehen
+  formKey: '1e71569b-0941-4178-a999-c1c35c20fd48',
   phone: '+49 000 0000000',
   address: '[Straße Nr.], [PLZ Ort]',
   // Verantwortlich im Sinne der DSGVO (für Impressum und Datenschutz)
@@ -58,7 +60,7 @@ export const quiz = {
     email: { intro: 'Wir schicken dir alles schriftlich per Mail.', label: 'E-Mail' },
     next: 'Weiter →',
     submit: 'Absenden',
-    consent: 'Ich willige ein, dass meine Angaben zur Bearbeitung meiner Bewerbung verarbeitet und dafür über den Dienst FormSubmit (USA) an Vivid übermittelt werden. Widerruf jederzeit per Mail möglich. Mehr in der',
+    consent: 'Ich willige ein, dass meine Angaben zur Bearbeitung meiner Bewerbung verarbeitet und dafür über den Dienst Web3Forms (Server ggf. außerhalb der EU, z. B. USA) an Vivid übermittelt werden. Widerruf jederzeit per Mail möglich. Mehr in der',
     thanks: 'Danke. Wir rufen dich an.',
     sending: 'Wird gesendet …',
     failed: 'Senden hat nicht geklappt.',
