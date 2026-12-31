@@ -18,8 +18,8 @@ export const site = {
 export const calculator = {
   headline: ['Produkte verkaufen.', 'Geld verdienen.'],
   commissionPerDeal: 150, // € pro Abschluss
-  deals: { min: 2, max: 10, default: 2, label: 'Abschlüsse pro Tag' },
-  days: { min: 0, max: 23, default: 20, label: 'Arbeitstage im Monat' },
+  deals: { min: 2, max: 10, step: 1, default: 2, label: 'Abschlüsse pro Tag' },
+  days: { min: 0, max: 25, step: 5, default: 20, label: 'Arbeitstage im Monat' },
   resultLabel: 'Deine mögliche Provision pro Monat',
   disclaimer: 'Beispielrechnung für selbstständige Vertriebspartner. Individuelle Ergebnisse variieren.',
 };

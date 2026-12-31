@@ -6,13 +6,13 @@ const initial = c.deals.default * c.days.default * c.commissionPerDeal;
   <div class="calc__field">
     <label for="deals">{c.deals.label}</label>
     <output id="deals-out" for="deals">{c.deals.default}</output>
-    <input id="deals" type="range" min={c.deals.min} max={c.deals.max} value={c.deals.default} step="1" />
+    <input id="deals" type="range" min={c.deals.min} max={c.deals.max} value={c.deals.default} step={c.deals.step} />
   </div>
 
   <div class="calc__field">
     <label for="days">{c.days.label}</label>
     <output id="days-out" for="days">{c.days.default}</output>
-    <input id="days" type="range" min={c.days.min} max={c.days.max} value={c.days.default} step="1" />
+    <input id="days" type="range" min={c.days.min} max={c.days.max} value={c.days.default} step={c.days.step} />
   </div>
 
   <div class="calc__result">
