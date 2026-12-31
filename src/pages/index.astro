@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Calculator from '../components/Calculator.astro';
-import { site, calculator, quiz, steps, spotlight, statement, freedom, faq, stickyCta } from '../data/content';
+import { site, calculator, quiz, steps, spotlight, statement, freedom, faq, closing, stickyCta } from '../data/content';
 
 const mail = (subject: string) => `mailto:${site.jobsEmail}?subject=${encodeURIComponent(subject)}`;
 ---
@@ -93,7 +93,22 @@ const mail = (subject: string) => `mailto:${site.jobsEmail}?subject=${encodeURIC
     </div>
   </section>
 
-  <div class="sticky-cta"><a href={stickyCta.href}>{stickyCta.label}</a></div>
+  <section class="closing section" id="los">
+    <div class="narrow">
+      <h2 class="closing__title">{closing.headline.map((line) => <span>{line}</span>)}</h2>
+      <p class="closing__sub">{closing.sub}</p>
+      <div class="closing__quiz">
+        <p class="closing__question">{quiz.question}</p>
+        <div class="closing__buttons">
+          <a href={mail(quiz.yes.subject)}>{quiz.yes.label}</a>
+          <a href={mail(quiz.no.subject)}>{quiz.no.label}</a>
+        </div>
+      </div>
+      <p class="closing__note">{calculator.disclaimer}</p>
+    </div>
+  </section>
+
+  <div class="sticky-cta"><a href="#los">{stickyCta.label}</a></div>
 </Layout>
 
 <script>
@@ -101,7 +116,9 @@ const mail = (subject: string) => `mailto:${site.jobsEmail}?subject=${encodeURIC
   const quiz = document.getElementById('bewerben');
   const bar = document.querySelector('.sticky-cta');
   if (quiz && bar) {
-    const update = () => bar.classList.toggle('is-visible', quiz.getBoundingClientRect().bottom < 0);
+    const end = document.getElementById('los');
+    const update = () => bar.classList.toggle('is-visible',
+      quiz.getBoundingClientRect().bottom < 0 && (!end || end.getBoundingClientRect().top > innerHeight));
     addEventListener('scroll', update, { passive: true });
     update();
   }
@@ -162,6 +179,17 @@ const mail = (subject: string) => `mailto:${site.jobsEmail}?subject=${encodeURIC
   .faq__item dd { margin: 0; font-size: 1.0625rem; line-height: 1.55; color: var(--muted); }
   .faq__logo { display: block; width: 6.5rem; height: auto; margin-top: 1.5rem; opacity: .85; }
 
+  .closing { background: #000; color: #f5f5f7; }
+  .closing__title { font-size: clamp(3.5rem, 16vw, 7rem); letter-spacing: -0.055em; line-height: .95; margin: 0 0 1.75rem; }
+  .closing__title span { display: block; }
+  .closing__sub { color: var(--accent); font-size: clamp(1.15rem, 4vw, 1.35rem); line-height: 1.45; font-weight: 500; letter-spacing: -0.02em; max-width: 30rem; margin: 0 0 2.5rem; }
+  .closing__quiz { background: var(--accent); color: #000; border-radius: 22px; padding: clamp(1.5rem, 5vw, 2.25rem); }
+  .closing__question { font-size: clamp(1.35rem, 4.5vw, 1.75rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; margin: 0 0 1.25rem; }
+  .closing__buttons { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+  .closing__buttons a { display: grid; place-items: center; min-height: 4rem; border-radius: 14px; background: #000; color: #fff; text-decoration: none; font-size: 1.35rem; font-weight: 600; letter-spacing: -0.02em; transition: transform .15s ease; }
+  .closing__buttons a:active { transform: scale(.98); }
+  .closing__buttons a:focus-visible { outline: 3px solid #000; outline-offset: 3px; }
+  .closing__note { margin: 2.5rem 0 0; font-size: .875rem; color: #86868b; }
   .sticky-cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: .75rem 1rem calc(.75rem + env(safe-area-inset-bottom)); display: flex; justify-content: center; background: rgba(255, 255, 255, .78); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-top: 1px solid rgba(0, 0, 0, .08); transform: translateY(110%); transition: transform .3s ease; }
   .sticky-cta.is-visible { transform: none; }
   .sticky-cta a { display: grid; place-items: center; width: 100%; max-width: 22rem; min-height: 3.25rem; border-radius: 999px; background: var(--text); color: #fff; text-decoration: none; font-size: 1.05rem; font-weight: 500; }

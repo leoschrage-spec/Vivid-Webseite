@@ -95,3 +95,9 @@ export const faq: { title: string; items: { q: string; a: string; logo?: { src: 
     },
   ],
 };
+
+// ---------- Abschluss (wie Riddmade „Learn to be …“) ----------
+export const closing = {
+  headline: ['Learn', 'to be', 'Vivid.'],
+  sub: 'Neu bei Vivid? Bewirb dich hier – das nächste Onboarding ist schon diesen Monat.',
+};
