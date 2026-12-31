@@ -40,17 +40,16 @@ export const steps = [
   { title: 'Gewinnen', text: 'Du verdienst Provision für jeden Vertrag, den du abschließt – plus Preise aus Wettbewerben den ganzen Sommer über.' },
 ];
 
-// ---------- Top-Verkäufer ----------
-// NUR mit echten Daten und Einverständnis der Person veröffentlichen!
-// Foto als public/team/top.jpg ablegen und `photo` darauf setzen.
+// ---------- Gründer / Top-Verkäufer ----------
+// Foto als public/team/leo.jpg ablegen und `photo` darauf setzen.
 export const spotlight = {
   visible: true,
-  eyebrow: '[Top-Verkäufer · Sommer 2026]',
-  firstName: '[Vorname]',
-  lastName: '[Nachname]',
-  amount: '[XX.XXX €]',
-  note: '[Provision in X Monaten] · Tatsächliches Ergebnis.',
-  photo: '', // z. B. '/team/top.jpg'
+  eyebrow: 'Gründer von Vivid',
+  firstName: 'Leo',
+  lastName: 'Schrage',
+  amount: '10 pro Tag',
+  note: 'Ø Abschlüsse über 3 Wochen · Persönlicher Rekord.',
+  photo: '', // z. B. '/team/leo.jpg'
 };
 
 // ---------- Feste Leiste unten ----------
