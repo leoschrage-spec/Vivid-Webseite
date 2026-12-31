@@ -26,7 +26,6 @@ const euro = (n: number) => n.toLocaleString('de-DE') + ' €';
     <output id="result" class="gradient-text" aria-live="polite">{euro(initial)}</output>
   </div>
 
-  <a class="btn btn--primary calc__cta" href={c.cta.href}>{c.cta.label}</a>
   <p class="calc__note">{c.disclaimer} Annahme: {c.commissionPerDeal} € pro Abschluss.</p>
 </div>
 
@@ -73,6 +72,5 @@ const euro = (n: number) => n.toLocaleString('de-DE') + ' €';
 
   .calc__result { display: grid; gap: .25rem; padding-top: 1.5rem; margin-top: .5rem; border-top: 1px solid #ffffff14; }
   .calc__result output { font-size: clamp(2.6rem, 9vw, 4rem); font-weight: 900; letter-spacing: -.03em; line-height: 1.1; font-variant-numeric: tabular-nums; }
-  .calc__cta { margin-top: 1.5rem; }
-  .calc__note { margin: 1rem 0 0; font-size: .7rem; }
+  .calc__note { margin: 1.25rem 0 0; font-size: .7rem; }
 </style>

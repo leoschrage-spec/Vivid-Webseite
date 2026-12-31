@@ -16,7 +16,7 @@ npm run preview  # Gebaute Seite lokal ansehen
 | Pfad | Inhalt |
 | --- | --- |
 | `src/data/content.ts` | **Alle Texte** (Platzhalter in `[eckigen Klammern]` ersetzen) |
-| `src/pages/index.astro` | Startseite: Hero, Leistungen, Über uns, Ablauf, Kontakt |
+| `src/pages/index.astro` | Startseite: Slogan, Verdienstrechner, Ja/Nein-Frage |
 | `src/pages/impressum.astro`, `datenschutz.astro` | Pflichtseiten (Inhalte noch ergänzen) |
 | `src/styles/global.css` | Farben, Schriften, Grundlayout (Variablen oben in `:root`) |
 | `public/` | Bilder, Favicon, Logo |
