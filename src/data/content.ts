@@ -66,7 +66,7 @@ export const statement = ['Dein Leben.', 'Deine Karriere.', 'Dein Tempo.'];
 
 // ---------- Freiheit (Bilder unter dem Leitsatz) ----------
 export const freedom = {
-  text: 'Du entscheidest, wann und wie lange du arbeitest. Vollgas im Sommer oder ein paar Tage im Monat – den Rest der Zeit gehört dir.',
+  text: 'Einen Sommer lang Vollgas geben für dein Traumauto – oder mit uns weiter wachsen. Es ist deine Entscheidung.',
   photos: [
     { src: '/lifestyle/chalet.jpg', alt: 'Chalet mit Pool in den Bergen' },
     { src: '/lifestyle/stadion.jpg', alt: 'Abend im Fußballstadion' },
