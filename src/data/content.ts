@@ -37,7 +37,7 @@ export const steps = [
   { title: 'Lernen', text: 'Wir bringen dir alles bei, bevor du an deiner ersten Tür klingelst. Keine Vertriebserfahrung nötig.' },
   { title: 'Klingeln', text: 'Du bekommst ein Wohngebiet. Du sprichst mit den Menschen dort.' },
   { title: 'Abschließen', text: 'Sie unterschreiben direkt – oder eben nicht. Dann geht’s zur nächsten Tür.' },
-  { title: 'Gewinnen', text: 'Du verdienst Provision für jeden Vertrag, den du abschließt – plus Preise aus Wettbewerben den ganzen Sommer über.' },
+  { title: 'Ernten', text: 'Du verdienst Provision für jeden Vertrag, den du abschließt – plus Preise aus Wettbewerben den ganzen Sommer über.' },
 ];
 
 // ---------- Top-Rookie ----------
@@ -49,7 +49,7 @@ export const spotlight = {
   lastName: 'Schrage',
   amount: '10 pro Tag',
   note: 'Ø Abschlüsse über 3 Wochen · Persönlicher Rekord.',
-  started: 'Gestartet in [Ort]', // z. B. 'Gestartet in Hamburg'
+  started: 'Gestartet als Rookie',
   photo: '/team/leo.jpg',
 };
 
