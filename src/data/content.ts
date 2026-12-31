@@ -40,11 +40,11 @@ export const steps = [
   { title: 'Ernten', text: 'Du verdienst Provision für jeden Vertrag, den du abschließt – plus Preise aus Wettbewerben den ganzen Sommer über.' },
 ];
 
-// ---------- Top-Rookie ----------
+// ---------- Head of Sales ----------
 // Foto als public/team/leo.jpg ablegen und `photo` darauf setzen.
 export const spotlight = {
   visible: true,
-  eyebrow: 'Top-Rookie',
+  eyebrow: 'Head of Sales',
   firstName: 'Leo',
   lastName: 'Schrage',
   amount: '5 am Tag',
