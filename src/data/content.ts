@@ -49,6 +49,7 @@ export const spotlight = {
   lastName: 'Schrage',
   amount: '10 pro Tag',
   note: 'Ø Abschlüsse über 3 Wochen · Persönlicher Rekord.',
+  started: 'Gestartet · [Monat Jahr]', // z. B. 'Gestartet · Juni 2025'
   photo: '/team/leo.jpg',
 };
 
