@@ -52,7 +52,7 @@ export const spotlight = {
   facts: [
     { label: 'Gestartet mit', value: '18' },
     { label: 'Alter', value: '23' },
-    { label: 'Erfahrung', value: '5 Jahre' },
+    { label: 'Erfahrung', value: '3,5 Jahre' },
   ],
   started: 'Gestartet als Sales Rep',
   photo: '/team/leo.jpg',
