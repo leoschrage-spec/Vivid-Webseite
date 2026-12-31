@@ -72,8 +72,8 @@ const uid = 'q' + Math.random().toString(36).slice(2, 8);
     <p class="q" data-type><span aria-hidden="true">&gt; </span>{fm.email.intro}<span class="cursor" aria-hidden="true"></span></p>
     <label for={uid + '-email'}>{fm.email.label}</label>
     <input id={uid + '-email'} name="email" type="email" autocomplete="email" required />
+    <label class="consent"><input type="checkbox" name="einwilligung" required /> <span>{fm.consent} <a href={url('/datenschutz')}>Datenschutzerklärung</a>.</span></label>
     <button type="submit" class="submit" data-then="send">{fm.submit}</button>
-    <p class="privacy">{fm.privacy} <a href={url('/datenschutz')}>Datenschutz</a>.</p>
   </form>
 
   <div class="step" data-step="done" hidden>
@@ -116,7 +116,7 @@ const uid = 'q' + Math.random().toString(36).slice(2, 8);
       st.hidden = !on;
       if (on) now = st;
     }
-    box.querySelectorAll<HTMLInputElement>('input[name]').forEach((inp) => {
+    box.querySelectorAll<HTMLInputElement>('input[name]:not([type=checkbox])').forEach((inp) => {
       if (document.activeElement !== inp) inp.value = state.data[inp.name] ?? '';
     });
     const picks = [...box.querySelectorAll<HTMLButtonElement>('[data-pick]')];
@@ -162,7 +162,7 @@ const uid = 'q' + Math.random().toString(36).slice(2, 8);
     }));
     box.querySelector('[data-next]')?.addEventListener('click', () => go(box, 'name', `Verkauft: ${state.picks.join(', ')}`));
     // Eingaben sofort merken, damit sie in den anderen Boxen auch stehen
-    box.querySelectorAll<HTMLInputElement>('input[name]').forEach((inp) => inp.addEventListener('input', () => {
+    box.querySelectorAll<HTMLInputElement>('input[name]:not([type=checkbox])').forEach((inp) => inp.addEventListener('input', () => {
       state.data[inp.name] = inp.value;
       update();
     }));
@@ -172,7 +172,7 @@ const uid = 'q' + Math.random().toString(36).slice(2, 8);
       state.data[input.name] = input.value.trim();
       const then = form.querySelector<HTMLElement>('[data-then]')!.dataset.then!;
       if (then !== 'send') { go(box, then); return; }
-      const payload = { ...state.data, antworten: state.answers.join(' · ') };
+      const payload = { ...state.data, antworten: state.answers.join(' · '), einwilligung: `Ja, erteilt am ${new Date().toLocaleString('de-DE')}` };
       const btn = form.querySelector<HTMLButtonElement>('.submit')!;
       const label = btn.textContent;
       btn.disabled = true; btn.textContent = box.dataset.sending ?? '…';
@@ -235,8 +235,12 @@ const uid = 'q' + Math.random().toString(36).slice(2, 8);
   .hint a { color: inherit; font-weight: 700; overflow-wrap: anywhere; }
   .summary { margin: 0 0 1.25rem; padding: .9rem; background: rgba(0,0,0,.18); font: inherit; font-size: .85rem; white-space: pre-wrap; overflow-wrap: anywhere; }
   .submit:disabled { opacity: .6; cursor: wait; }
-  .privacy { margin: .9rem 0 0; font-size: .7rem; }
-  .privacy a { color: inherit; }
+  .form .consent { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .7rem; align-items: start; margin: 0 0 1.1rem; font-size: .75rem; line-height: 1.5; text-transform: none; letter-spacing: 0; cursor: pointer; }
+  .form .consent input { appearance: none; -webkit-appearance: none; display: grid; place-items: center; width: 1.6rem; height: 1.6rem; min-height: 0; margin: 0; padding: 0; background: #fff; border: 2px solid #000; cursor: pointer; }
+  .form .consent input:checked { background: #000; }
+  .form .consent input:checked::after { content: '✓'; color: #fff; font-size: 1.1rem; line-height: 1; }
+  .form .consent input:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  .form .consent a { color: inherit; font-weight: 700; }
 
   .nowrap { white-space: nowrap; }
   .cursor { display: inline-block; width: .55em; height: 1.05em; margin-left: .15em; vertical-align: -.15em; background: #000; }

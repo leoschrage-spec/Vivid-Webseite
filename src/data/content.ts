@@ -13,6 +13,8 @@ export const site = {
   formEndpoint: 'https://formsubmit.co/ajax/leoschrage905@gmail.com',
   phone: '+49 000 0000000',
   address: '[Straße Nr.], [PLZ Ort]',
+  // Verantwortlich im Sinne der DSGVO (für Impressum und Datenschutz)
+  owner: '[Vollständiger Name bzw. Firma mit Rechtsform]',
 };
 
 // ---------- Verdienstrechner ----------
@@ -55,7 +57,7 @@ export const quiz = {
     email: { intro: 'Wir schicken dir alles schriftlich per Mail.', label: 'E-Mail' },
     next: 'Weiter →',
     submit: 'Absenden',
-    privacy: 'Mit dem Absenden gilt unser',
+    consent: 'Ich willige ein, dass meine Angaben zur Bearbeitung meiner Bewerbung verarbeitet und dafür über den Dienst FormSubmit (USA) an Vivid übermittelt werden. Widerruf jederzeit per Mail möglich. Mehr in der',
     thanks: 'Danke. Wir rufen dich an.',
     sending: 'Wird gesendet …',
     failed: 'Senden hat nicht geklappt.',

@@ -1,19 +1,53 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { site } from '../data/content';
+// Vorlage – Stand siehe unten. Platzhalter in [eckigen Klammern] ausfüllen und rechtlich prüfen lassen.
 ---
 <Layout title={`Datenschutz – ${site.name}`}>
   <section class="section">
     <div class="container legal">
       <h1 class="legal__title">Datenschutzerklärung</h1>
-      <p>[Hier die vollständige Datenschutzerklärung einfügen – z. B. erstellt mit einem DSGVO-Generator. Sie muss den Hosting-Anbieter, Server-Logfiles und die Kontaktaufnahme per E-Mail abdecken.]</p>
-      <p><strong>Verantwortlich</strong><br />[Name / Firma]<br />{site.address}<br />{site.email}</p>
-      <p class="hint">Diese Seite verwendet keine Cookies, keine Tracking-Tools und lädt keine Schriftarten von externen Servern.</p>
+
+      <h2>1. Verantwortlicher</h2>
+      <p>{site.owner}<br />{site.address}<br />E-Mail: <a href={`mailto:${site.jobsEmail}`}>{site.jobsEmail}</a></p>
+
+      <h2>2. Überblick</h2>
+      <p>Diese Website setzt <strong>keine Cookies</strong>, nutzt <strong>keine Analyse- oder Tracking-Tools</strong> und lädt <strong>keine Inhalte von fremden Servern</strong> (Schriften und Bilder liegen auf dem eigenen Webspace). Personenbezogene Daten verarbeiten wir nur beim Aufruf der Seite (Server-Logfiles) und wenn du dich über das Bewerbungsformular meldest.</p>
+
+      <h2>3. Hosting und Server-Logfiles</h2>
+      <p>Die Website wird über <strong>GitHub Pages</strong> bereitgestellt, einen Dienst der GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Aufruf der Seite verarbeitet GitHub technisch notwendige Daten wie deine IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browser und Betriebssystem, um die Seite auszuliefern und vor Missbrauch zu schützen.</p>
+      <p>Rechtsgrundlage ist unser berechtigtes Interesse an einer sicheren und funktionsfähigen Website (Art. 6 Abs. 1 lit. f DSGVO). Die Übermittlung in die USA stützt sich auf den Angemessenheitsbeschluss der EU-Kommission zum EU-US Data Privacy Framework, soweit GitHub danach zertifiziert ist [bitte prüfen: dataprivacyframework.gov], sowie auf Standardvertragsklauseln. Details: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
+
+      <h2>4. Bewerbungsformular</h2>
+      <p><strong>Welche Daten:</strong> Name, Telefonnummer, E-Mail-Adresse sowie deine Antworten im Formular (Vertriebserfahrung, Jahre, bisher verkaufte Produkte, Selbsteinschätzung).</p>
+      <p><strong>Zweck:</strong> Wir nutzen die Daten ausschließlich, um dich wegen deiner Bewerbung anzurufen, dir Informationen per E-Mail zu schicken und über eine Zusammenarbeit zu entscheiden.</p>
+      <p><strong>Rechtsgrundlage:</strong> Anbahnung eines Vertrags- bzw. Beschäftigungsverhältnisses (Art. 6 Abs. 1 lit. b DSGVO, § 26 BDSG) sowie deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die du mit dem Häkchen im Formular erteilst.</p>
+      <p><strong>Übermittlung über FormSubmit:</strong> Zum Versand nutzen wir den Dienst <strong>FormSubmit</strong> (formsubmit.co) [Anbieter und Anschrift bitte ergänzen], der deine Eingaben per E-Mail an uns weiterleitet. Dabei werden die Daten an Server in den <strong>USA</strong> übermittelt. Für die USA besteht für diesen Anbieter kein Angemessenheitsbeschluss und keine Garantie nach Art. 46 DSGVO; die Übermittlung erfolgt daher auf Grundlage deiner <strong>ausdrücklichen Einwilligung</strong> (Art. 49 Abs. 1 lit. a DSGVO). Risiko: US-Behörden könnten auf die Daten zugreifen, ohne dass dir dagegen gleichwertige Rechtsbehelfe wie in der EU zustehen.</p>
+      <p><strong>E-Mail-Postfach:</strong> Die Bewerbungen gehen in ein E-Mail-Postfach bei Google (Gmail). Google verarbeitet die Daten dabei als Anbieter des Postfachs; dabei kann eine Übermittlung in die USA stattfinden (EU-US Data Privacy Framework).</p>
+      <p><strong>Pflicht:</strong> Die Angaben sind freiwillig. Ohne Name, Telefonnummer und E-Mail können wir dich aber nicht kontaktieren. Alternativ kannst du uns direkt an <a href={`mailto:${site.jobsEmail}`}>{site.jobsEmail}</a> schreiben.</p>
+      <p><strong>Speicherdauer:</strong> Kommt keine Zusammenarbeit zustande, löschen wir deine Daten spätestens <strong>6 Monate</strong> nach Abschluss des Bewerbungsverfahrens (zur Abwehr möglicher Ansprüche, z. B. nach dem AGG). Kommt eine Zusammenarbeit zustande, gelten die gesetzlichen Aufbewahrungsfristen.</p>
+
+      <h2>5. Zwischenspeicher im Browser</h2>
+      <p>Damit deine Antworten beim Weiterlesen nicht verloren gehen, merkt sich die Seite deinen Stand im Bewerbungsformular im sogenannten <em>sessionStorage</em> deines Browsers. Diese Daten verlassen dein Gerät nicht und werden gelöscht, sobald du den Tab schließt. Das ist für die von dir gewünschte Funktion unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
+
+      <h2>6. Kontakt per E-Mail oder Telefon</h2>
+      <p>Wenn du uns per E-Mail schreibst, verarbeiten wir deine Angaben, um deine Anfrage zu beantworten (Art. 6 Abs. 1 lit. b bzw. f DSGVO), und löschen sie, wenn sie nicht mehr benötigt werden.</p>
+
+      <h2>7. Deine Rechte</h2>
+      <p>Du hast das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 21 DSGVO). Eine erteilte <strong>Einwilligung kannst du jederzeit widerrufen</strong> – eine kurze Mail an <a href={`mailto:${site.jobsEmail}`}>{site.jobsEmail}</a> genügt. Die bis dahin erfolgte Verarbeitung bleibt rechtmäßig.</p>
+      <p>Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der Behörde deines Bundeslandes [für den Sitz von Vivid zuständige Behörde ergänzen].</p>
+
+      <h2>8. Keine automatisierte Entscheidung</h2>
+      <p>Über deine Bewerbung entscheidet ein Mensch. Eine automatisierte Entscheidung oder ein Profiling im Sinne von Art. 22 DSGVO findet nicht statt.</p>
+
+      <p class="hint">Stand: [Monat Jahr]. Diese Erklärung ist eine Vorlage und ersetzt keine Rechtsberatung.</p>
     </div>
   </section>
 </Layout>
 <style>
-  .legal { max-width: 70ch; font-size: .9rem; }
+  .legal { max-width: 70ch; font-size: .9rem; padding-bottom: 2rem; }
   .legal__title { font-size: clamp(2.5rem, 8vw, 4rem); }
-  .hint { color: var(--muted); font-style: italic; }
+  .legal h2 { font-size: clamp(1.5rem, 5vw, 2rem); margin: 2.25rem 0 .75rem; }
+  .legal a { color: var(--accent); overflow-wrap: anywhere; }
+  .hint { color: var(--muted); font-style: italic; margin-top: 2.5rem; }
 </style>
