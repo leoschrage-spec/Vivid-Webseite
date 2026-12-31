@@ -6,7 +6,7 @@ export const site = {
   slogan: 'Dein Leben, dein Erfolg, dein Tempo.',
   title: 'Vivid – Dein Leben, dein Erfolg, dein Tempo.',
   description:
-    'Vivid ist dein Partner im Door-to-Door-Vertrieb für Telekommunikations- und Energieprodukte. Wir suchen Vertriebstalente und Projektpartner, die mit uns wachsen wollen.',
+    'Vivid ist dein Partner im Door-to-Door-Verkauf für Telekommunikations- und Energieprodukte. Wir suchen Verkaufstalente und Projektpartner, die mit uns wachsen wollen.',
   email: 'hallo@vivid.example',
   jobsEmail: 'leoschrage905@gmail.com',
   // Adresse, an die das Bewerbungsformular gesendet wird (z. B. Formspree). Leer = Formular öffnet eine Mail.
@@ -31,8 +31,8 @@ export const calculator = {
 // ---------- Ja/Nein-Frage ----------
 // Beide Buttons öffnen vorerst eine E-Mail mit passendem Betreff.
 export const quiz = {
-  question: 'Hast du bereits Erfahrung im Vertrieb?',
-  yes: { label: 'Ja', subject: 'Bewerbung – mit Vertriebserfahrung' },
+  question: 'Hast du bereits Erfahrung im Verkauf?',
+  yes: { label: 'Ja', subject: 'Bewerbung – mit Verkaufserfahrung' },
   no: { label: 'Nein', subject: 'Bewerbung – Quereinstieg' },
   // Zweiter Schritt nach „Nein“
   followUp: {
@@ -71,7 +71,7 @@ export const quiz = {
 
 // ---------- So läuft's (4 Schritte) ----------
 export const steps = [
-  { title: 'Lernen', text: 'Wir bringen dir alles bei, bevor du an deiner ersten Tür klingelst. Keine Vertriebserfahrung nötig.' },
+  { title: 'Lernen', text: 'Wir bringen dir alles bei, bevor du an deiner ersten Tür klingelst. Keine Verkaufserfahrung nötig.' },
   { title: 'Klingeln', text: 'Du bekommst ein Wohngebiet. Du sprichst mit den Menschen dort.' },
   { title: 'Abschließen', text: 'Sie unterschreiben direkt – oder eben nicht. Dann geht’s zur nächsten Tür.' },
   { title: 'Ernten', text: 'Du verdienst Provision für jeden Vertrag, den du abschließt – plus Preise aus Wettbewerben den ganzen Sommer über.' },
@@ -114,8 +114,8 @@ export const faq: { title: string; items: { q: string; a: string; logo?: { src: 
   title: 'Fragen.',
   items: [
     {
-      q: 'Brauche ich Vertriebserfahrung?',
-      a: 'Nein. Unser Vertriebstraining gehört zu den besten in Deutschland. Wir bringen dir alles bei.',
+      q: 'Brauche ich Verkaufserfahrung?',
+      a: 'Nein. Unser Verkaufstraining gehört zu den besten in Deutschland. Wir bringen dir alles bei.',
       logo: { src: '/partner/shrs.png', alt: 'SHRS – Smart Human Resources Strategies' },
     },
     {
