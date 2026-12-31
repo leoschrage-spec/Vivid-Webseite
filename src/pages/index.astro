@@ -3,7 +3,7 @@ import { url } from '../lib/url';
 import Layout from '../layouts/Layout.astro';
 import Calculator from '../components/Calculator.astro';
 import QuizBox from '../components/QuizBox.astro';
-import { site, calculator, quiz, steps, spotlight, statement, freedom, faq, closing, stats, stickyCta } from '../data/content';
+import { site, calculator, quiz, steps, spotlight, statement, freedom, faq, closing, stats, stickyCta, statsCta } from '../data/content';
 
 ---
 <Layout>
@@ -45,6 +45,7 @@ import { site, calculator, quiz, steps, spotlight, statement, freedom, faq, clos
           </div>
         ))}
       </dl>
+      <a class="stats__cta reveal" href="#los" data-apply>{statsCta.label}</a>
     </div>
   </section>
 
@@ -101,6 +102,7 @@ import { site, calculator, quiz, steps, spotlight, statement, freedom, faq, clos
           </div>
         ))}
       </dl>
+      <a class="stats__cta reveal" href="#los" data-apply>{statsCta.label}</a>
     </div>
   </section>
 
@@ -113,7 +115,7 @@ import { site, calculator, quiz, steps, spotlight, statement, freedom, faq, clos
     </div>
   </section>
 
-  <div class="sticky-cta"><a href="#los">{stickyCta.label}</a></div>
+  <div class="sticky-cta"><a href="#los" data-apply>{stickyCta.label}</a></div>
 
   <dialog class="apply" id="apply" aria-labelledby="apply-title">
     <div class="apply__head">
@@ -220,9 +222,9 @@ import { site, calculator, quiz, steps, spotlight, statement, freedom, faq, clos
   // „Jetzt bewerben“ öffnet das Bewerbungsfenster (ohne JavaScript springt der Link zum Ende der Seite)
   {
     const dlg = document.getElementById('apply') as HTMLDialogElement | null;
-    const open = document.querySelector('.sticky-cta a');
-    if (dlg && open && typeof dlg.showModal === 'function') {
-      open.addEventListener('click', (e) => { e.preventDefault(); dlg.showModal(); });
+    if (dlg && typeof dlg.showModal === 'function') {
+      document.querySelectorAll('[data-apply]').forEach((open) =>
+        open.addEventListener('click', (e) => { e.preventDefault(); dlg.showModal(); }));
       dlg.querySelector('[data-close]')?.addEventListener('click', () => dlg.close());
       dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
     }
@@ -385,6 +387,9 @@ import { site, calculator, quiz, steps, spotlight, statement, freedom, faq, clos
   .stats__list { display: grid; gap: 3rem; margin: 0; text-align: center; }
   .stats__list > div { display: flex; flex-direction: column; }
   .stats__list dd { order: 1; margin: 0; font-family: var(--display); font-size: clamp(8rem, 40vw, 14rem); line-height: .9; color: var(--accent); }
+  .stats__cta { display: grid; place-items: center; max-width: 720px; min-height: 4rem; margin: 3rem auto 0; padding: 0 1rem; background: var(--accent); color: #000; text-decoration: none; text-transform: uppercase; font-family: var(--display); font-size: clamp(1.6rem, 5vw, 2rem); text-align: center; }
+  .stats__cta:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  @media (hover: hover) { .stats__cta:hover { background: #fff; } }
   .stats__list dt { order: 2; margin-top: 1rem; font-size: .8rem; text-transform: uppercase; letter-spacing: .2em; }
 
   .spotlight__grid { display: grid; gap: clamp(2rem, 6vw, 4rem); align-items: center; }

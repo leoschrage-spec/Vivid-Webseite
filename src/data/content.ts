@@ -97,6 +97,7 @@ export const spotlight = {
 
 // ---------- Feste Leiste unten ----------
 export const stickyCta = { label: 'Jetzt bewerben', href: '#bewerben' };
+export const statsCta = { label: 'Jetzt Termin aussuchen' };
 
 // ---------- Leitsatz (große Typo) ----------
 export const statement = ['Dein Leben.', 'Deine Karriere.', 'Dein Tempo.'];
