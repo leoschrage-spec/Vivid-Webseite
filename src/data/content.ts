@@ -72,3 +72,26 @@ export const freedom = {
     { src: '/lifestyle/stadion.jpg', alt: 'Abend im Fußballstadion' },
   ],
 };
+
+// ---------- Fragen (FAQ) ----------
+export const faq = {
+  title: 'Fragen.',
+  items: [
+    {
+      q: 'Brauche ich Vertriebserfahrung?',
+      a: 'Nein. Du wirst von Leuten eingearbeitet, die selbst jeden Tag an der Tür stehen. Training und Unterstützung bekommst du so lange, bis du deine Ziele erreichst.',
+    },
+    {
+      q: 'Wann geht’s los?',
+      a: 'Die meisten sind von April bis Oktober unterwegs. Du kannst früher anfangen oder länger bleiben, um deine Ziele zu erreichen.',
+    },
+    {
+      q: 'Was kostet mich das?',
+      a: 'Nichts. Dein Training, deine Kleidung und alles, was du zum Arbeiten brauchst, bekommst du von uns. Wir erwarten nur deinen Einsatz.',
+    },
+    {
+      q: 'Wie werde ich bezahlt?',
+      a: 'Einmal im Monat – für jeden Abschluss, den du machst. Als selbstständiger Vertriebspartner bekommst du deine Provision direkt ausgezahlt.',
+    },
+  ],
+};
