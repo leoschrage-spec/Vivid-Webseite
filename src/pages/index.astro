@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Calculator from '../components/Calculator.astro';
 import { site, hero, career, partner, about, steps } from '../data/content';
 
 const applyMail = `mailto:${site.jobsEmail}?subject=${encodeURIComponent('Bewerbung bei Vivid')}`;
@@ -12,11 +13,7 @@ const partnerMail = `mailto:${site.email}?subject=${encodeURIComponent('Projekta
     <div class="container hero__inner">
       <p class="eyebrow">{hero.eyebrow}</p>
       <h1>{hero.headline} <span class="gradient-text">{hero.highlight}</span></h1>
-      <p class="lead">{hero.text}</p>
-      <div class="ctas">
-        <a class="btn btn--primary" href={hero.primaryCta.href}>{hero.primaryCta.label}</a>
-        <a class="btn btn--ghost" href={hero.secondaryCta.href}>{hero.secondaryCta.label}</a>
-      </div>
+      <Calculator />
     </div>
   </section>
 
@@ -125,7 +122,7 @@ const partnerMail = `mailto:${site.email}?subject=${encodeURIComponent('Projekta
 </Layout>
 
 <style>
-  .hero { position: relative; overflow: hidden; padding-block: clamp(6rem, 16vw, 11rem); }
+  .hero { position: relative; overflow: hidden; padding-block: clamp(3.5rem, 10vw, 7rem); }
   .hero__glow { position: absolute; inset: -30% -10% auto auto; width: 60vw; aspect-ratio: 1; background: var(--gradient); filter: blur(120px); opacity: .28; border-radius: 50%; }
   .hero__inner { position: relative; }
   .ctas { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }

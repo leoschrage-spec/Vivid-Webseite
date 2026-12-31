@@ -24,10 +24,18 @@ export const hero = {
   eyebrow: 'Door-to-Door-Vertrieb · Telekommunikation & Energie',
   headline: 'Dein Leben, dein Erfolg,',
   highlight: 'dein Tempo.',
-  text:
-    'Wir bringen Glasfaser, Internet, Mobilfunk, Strom und Gas persönlich an die Haustür – mit motivierten Teams und klaren Ergebnissen. Ob als Vertriebstalent oder Projektpartner: Wachse mit uns.',
-  primaryCta: { label: 'Jetzt bewerben', href: '#karriere' },
-  secondaryCta: { label: 'Partner werden', href: '#partner' },
+};
+
+// ---------- Verdienstrechner ----------
+// ACHTUNG: Platzhalter-Werte! Vor dem Livegang durch echte Provisionen ersetzen.
+export const calculator = {
+  headline: ['Glasfaser verkaufen.', 'Geld verdienen.', 'So einfach ist das.'],
+  commissionPerDeal: 50, // € pro Abschluss – PLATZHALTER
+  deals: { min: 1, max: 10, default: 3, label: 'Abschlüsse pro Tag' },
+  days: { min: 1, max: 6, default: 5, label: 'Tage pro Woche' },
+  resultLabel: 'Dein mögliches Monatseinkommen',
+  disclaimer: 'Beispielrechnung. Individuelle Ergebnisse variieren.',
+  cta: { label: 'Jetzt bewerben', href: '#karriere' },
 };
 
 // ---------- Karriere ----------
