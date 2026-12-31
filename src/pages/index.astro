@@ -128,9 +128,9 @@ const mail = (subject: string) => `mailto:${site.jobsEmail}?subject=${encodeURIC
   .statement__text { font-family: var(--display); text-transform: uppercase; font-size: clamp(3.25rem, 14vw, 6rem); line-height: .95; margin: 0; }
   .statement__text span { display: block; }
   .statement__sub { margin: 1.5rem 0 0; max-width: 34rem; color: var(--muted); font-size: .9rem; line-height: 1.6; }
-  .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 3rem; }
-  .photos img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
-  @media (min-width: 760px) { .photos { max-width: 1100px; margin-inline: auto; gap: 8px; } .photos img { aspect-ratio: 4 / 3; } }
+  .photos { display: grid; grid-template-columns: 1fr; gap: 4px; margin-top: 3rem; }
+  .photos img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  @media (min-width: 760px) { .photos { max-width: var(--max); margin-inline: auto; gap: 8px; } }
   .sticky-cta { position: fixed; left: .6rem; right: .6rem; bottom: .6rem; z-index: 20; display: grid; place-items: center; min-height: 4rem; background: var(--accent); color: #000; text-decoration: none; text-transform: uppercase; font-family: var(--display); font-size: clamp(1.6rem, 5vw, 2rem); box-shadow: 0 0 0 .6rem #000; transform: translateY(150%); transition: transform .25s ease; }
   .sticky-cta.is-visible { transform: none; }
   .sticky-cta:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
