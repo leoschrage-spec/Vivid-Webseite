@@ -79,7 +79,7 @@ export const faq = {
   items: [
     {
       q: 'Brauche ich Vertriebserfahrung?',
-      a: 'Nein. Du wirst von Leuten eingearbeitet, die selbst jeden Tag an der Tür stehen. Training und Unterstützung bekommst du so lange, bis du deine Ziele erreichst.',
+      a: 'Nein. Wir haben eines der besten Vertriebstrainings in ganz Deutschland – und Leute, die selbst jeden Tag an der Tür stehen und dich einarbeiten. Training und Unterstützung bekommst du so lange, bis du deine Ziele erreichst.',
     },
     {
       q: 'Wann geht’s los?',
