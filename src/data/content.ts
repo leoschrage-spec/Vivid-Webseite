@@ -34,8 +34,8 @@ export const quiz = {
 
 // ---------- So läuft's (4 Schritte) ----------
 export const steps = [
-  { title: 'Lernen', text: 'Wir bringen dir alles bei, bevor du an deiner ersten Tür klingelst. Vertriebserfahrung brauchst du nicht.' },
-  { title: 'Klingeln', text: 'Du bekommst dein Gebiet. Du sprichst mit Menschen über Glasfaser und Energie.' },
+  { title: 'Lernen', text: 'Wir bringen dir alles bei, bevor du an deine erste Tür klopfst. Keine Vertriebserfahrung nötig.' },
+  { title: 'Klopfen', text: 'Du bekommst ein Wohngebiet. Du sprichst mit den Menschen dort.' },
   { title: 'Abschließen', text: 'Sie unterschreiben direkt – oder eben nicht. Dann geht’s zur nächsten Tür.' },
-  { title: 'Verdienen', text: `Für jeden Abschluss bekommst du ${calculator.commissionPerDeal}\u00a0€ Provision.` },
+  { title: 'Gewinnen', text: 'Du verdienst Provision für jeden Vertrag, den du abschließt – plus Preise aus Wettbewerben den ganzen Sommer über.' },
 ];
