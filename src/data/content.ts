@@ -43,7 +43,7 @@ export const quiz = {
   years: { question: 'Wie viele Jahre Erfahrung?', options: ['1', '2', '3+'] },
   sold: {
     question: 'Was hast du verkauft?',
-    options: ['Versicherungen', 'Glasfaser', 'Door-to-Door', 'Solar', 'Immobilien'],
+    options: ['Versicherungen', 'Glasfaser', 'Door-to-Door', 'Solar', 'Immobilien', 'Fundraising'],
     next: 'Weiter →',
   },
   back: '← Zurück',
