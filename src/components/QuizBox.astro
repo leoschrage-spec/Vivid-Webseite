@@ -1,6 +1,6 @@
 ---
 import { url } from '../lib/url';
-// Rote Bewerbungs-Box: Frage → Ja: Jahre → Verkauft | Nein: Zwischenschritt → Name → Telefon → E-Mail → Danke.
+// Rote Bewerbungs-Box: Frage → Ja: Jahre → Verkauft | Nein: Zwischenschritt → Name → Geburtstag → Telefon → E-Mail → Danke.
 // Ohne JavaScript öffnen „Ja“/„Nein“ direkt eine Mail.
 import { site, quiz } from '../data/content';
 interface Props { cursor?: boolean }
@@ -13,6 +13,7 @@ const [q2a, q2b] = split(f.question);
 const fm = quiz.form;
 const [q3a, q3b] = split(quiz.years.question);
 const [q4a, q4b] = split(quiz.sold.question);
+const maxBday = `${new Date().getFullYear() - 14}-12-31`;
 const uid = 'q' + Math.random().toString(36).slice(2, 8);
 ---
 <div class="redbox" data-quiz data-endpoint={site.formEndpoint} data-sending={fm.sending} data-copied={fm.copied}>
@@ -56,6 +57,14 @@ const uid = 'q' + Math.random().toString(36).slice(2, 8);
     <p class="q" data-type><span aria-hidden="true">&gt; </span>{fm.name.intro}<span class="cursor" aria-hidden="true"></span></p>
     <label for={uid + '-name'}>{fm.name.label}</label>
     <input id={uid + '-name'} name="name" type="text" autocomplete="name" required />
+    <button type="submit" class="submit" data-then="birthday">{fm.next}</button>
+  </form>
+
+  <form class="step form" data-step="birthday" data-field="geburtsdatum" hidden>
+    <button type="button" class="back" data-back>{quiz.back}</button>
+    <p class="q" data-type><span aria-hidden="true">&gt; </span>{fm.birthday.intro}<span class="cursor" aria-hidden="true"></span></p>
+    <label for={uid + '-birthday'}>{fm.birthday.label}</label>
+    <input id={uid + '-birthday'} name="geburtsdatum" type="date" autocomplete="bday" min="1940-01-01" max={maxBday} required />
     <button type="submit" class="submit" data-then="phone">{fm.next}</button>
   </form>
 
@@ -127,8 +136,9 @@ const uid = 'q' + Math.random().toString(36).slice(2, 8);
     if (sum) sum.textContent = summary();
     if (focus) (now?.querySelector<HTMLElement>('input') ?? now)?.focus({ preventScroll: true });
   };
+  const deDate = (v?: string) => (v ? v.split('-').reverse().join('.') : '');
   const summary = () =>
-    `Name: ${state.data.name ?? ''}\nTelefon: ${state.data.telefon ?? ''}\nE-Mail: ${state.data.email ?? ''}\n${state.answers.join(' · ')}`;
+    `Name: ${state.data.name ?? ''}\nGeburtsdatum: ${deDate(state.data.geburtsdatum)}\nTelefon: ${state.data.telefon ?? ''}\nE-Mail: ${state.data.email ?? ''}\n${state.answers.join(' · ')}`;
   const update = (from?: HTMLElement) => {
     save();
     boxes.forEach((b) => render(b, b === from));
@@ -172,7 +182,7 @@ const uid = 'q' + Math.random().toString(36).slice(2, 8);
       state.data[input.name] = input.value.trim();
       const then = form.querySelector<HTMLElement>('[data-then]')!.dataset.then!;
       if (then !== 'send') { go(box, then); return; }
-      const payload = { ...state.data, antworten: state.answers.join(' · '), einwilligung: `Ja, erteilt am ${new Date().toLocaleString('de-DE')}` };
+      const payload = { ...state.data, geburtsdatum: deDate(state.data.geburtsdatum), antworten: state.answers.join(' · '), einwilligung: `Ja, erteilt am ${new Date().toLocaleString('de-DE')}` };
       const btn = form.querySelector<HTMLButtonElement>('.submit')!;
       const label = btn.textContent;
       btn.disabled = true; btn.textContent = box.dataset.sending ?? '…';
@@ -229,6 +239,7 @@ const uid = 'q' + Math.random().toString(36).slice(2, 8);
   .form .back { justify-self: start; }
   .form label { text-transform: uppercase; letter-spacing: .16em; font-size: .72rem; margin: 0 0 .4rem; }
   .form input { width: 100%; min-height: 3.25rem; margin: 0 0 1.1rem; padding: 0 .9rem; background: #000; color: #fff; border: 0; border-radius: 0; font: inherit; font-size: 1.05rem; }
+  .form input[type='date'] { color-scheme: dark; appearance: none; -webkit-appearance: none; display: flex; align-items: center; }
   .form input:focus-visible { outline: 3px solid #fff; outline-offset: 0; }
   .submit { width: 100%; margin-top: .4rem; }
   .hint { margin: 0 0 1rem; font-size: .9rem; line-height: 1.5; }

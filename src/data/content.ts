@@ -53,6 +53,7 @@ export const quiz = {
   // Kontaktdaten in drei Schritten
   form: {
     name: { intro: 'Wir sind Vivid. Du bist?', label: 'Name' },
+    birthday: { intro: 'Wann hast du Geburtstag?', label: 'Geburtsdatum' },
     phone: { intro: 'Wir rufen dich an.', label: 'Telefon' },
     email: { intro: 'Wir schicken dir alles schriftlich per Mail.', label: 'E-Mail' },
     next: 'Weiter →',
