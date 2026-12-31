@@ -35,8 +35,8 @@ export const quiz = {
   // Zweiter Schritt nach „Nein“
   followUp: {
     fact: 'Unsere Führungskräfte erzielen 150 bis 200 Neukunden im Monat.',
-    question: 'Ist das etwas, das du anstrebst?',
-    yes: 'Ich strebe das an',
+    question: 'Traust du dir das zu?',
+    yes: 'Ich traue mir das zu',
     no: 'Scheint unerreichbar',
   },
   // Nach „Ja“: Erfahrung in Jahren, dann was verkauft wurde (Mehrfachauswahl)
