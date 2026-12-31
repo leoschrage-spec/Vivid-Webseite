@@ -81,55 +81,83 @@ const uid = 'q' + Math.random().toString(36).slice(2, 8);
 </div>
 
 <script>
-  document.querySelectorAll<HTMLElement>('[data-quiz]').forEach((box) => {
-    const steps = [...box.querySelectorAll<HTMLElement>('[data-step]')];
-    steps.forEach((st) => st.setAttribute('tabindex', '-1'));
-    const trail: { step: string; answers: number }[] = [];
-    const answers: string[] = [];
-    let current = '1';
-    const show = (name: string) => {
-      current = name;
-      for (const st of steps) st.hidden = st.dataset.step !== name;
-      const now = steps.find((st) => st.dataset.step === name);
-      (now?.querySelector<HTMLElement>('input') ?? now)?.focus({ preventScroll: true });
-    };
-    const go = (name: string, answer?: string) => {
-      trail.push({ step: current, answers: answers.length });
-      if (answer) answers.push(answer);
-      show(name);
-    };
+  // Alle Bewerbungs-Boxen (oben, Popup, unten) teilen sich einen Stand.
+  // Er wird für die Sitzung im Browser gemerkt (sessionStorage), damit man überall weitermacht, wo man war.
+  type State = {
+    step: string;
+    trail: { step: string; answers: number }[];
+    answers: string[];
+    data: Record<string, string>;
+    picks: string[];
+  };
+  const KEY = 'vivid-bewerbung';
+  const fresh = (): State => ({ step: '1', trail: [], answers: [], data: {}, picks: [] });
+  let state: State = fresh();
+  try { state = { ...fresh(), ...JSON.parse(sessionStorage.getItem(KEY) || '{}') }; } catch { /* privat-Modus o. Ä. */ }
+  const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(state)); } catch { /* egal */ } };
+
+  const boxes = [...document.querySelectorAll<HTMLElement>('[data-quiz]')];
+
+  const render = (box: HTMLElement, focus = false) => {
+    let now: HTMLElement | undefined;
+    for (const st of box.querySelectorAll<HTMLElement>('[data-step]')) {
+      const on = st.dataset.step === state.step;
+      st.hidden = !on;
+      if (on) now = st;
+    }
+    box.querySelectorAll<HTMLInputElement>('input[name]').forEach((inp) => {
+      if (document.activeElement !== inp) inp.value = state.data[inp.name] ?? '';
+    });
+    const picks = [...box.querySelectorAll<HTMLButtonElement>('[data-pick]')];
+    picks.forEach((b) => b.setAttribute('aria-pressed', String(state.picks.includes(b.dataset.pick!))));
+    const next = box.querySelector<HTMLButtonElement>('[data-next]');
+    if (next) next.disabled = state.picks.length === 0;
+    if (focus) (now?.querySelector<HTMLElement>('input') ?? now)?.focus({ preventScroll: true });
+  };
+  const update = (from?: HTMLElement) => {
+    save();
+    boxes.forEach((b) => render(b, b === from));
+  };
+  const go = (from: HTMLElement, step: string, answer?: string) => {
+    state.trail.push({ step: state.step, answers: state.answers.length });
+    if (answer) state.answers.push(answer);
+    state.step = step;
+    update(from);
+  };
+
+  boxes.forEach((box) => {
+    box.querySelectorAll<HTMLElement>('[data-step]').forEach((st) => st.setAttribute('tabindex', '-1'));
     box.querySelectorAll<HTMLElement>('[data-go]').forEach((btn) =>
-      btn.addEventListener('click', (e) => { e.preventDefault(); go(btn.dataset.go!, btn.dataset.answer); }),
+      btn.addEventListener('click', (e) => { e.preventDefault(); go(box, btn.dataset.go!, btn.dataset.answer); }),
     );
     box.querySelectorAll<HTMLElement>('[data-back]').forEach((btn) =>
       btn.addEventListener('click', () => {
-        const prev = trail.pop();
+        const prev = state.trail.pop();
         if (!prev) return;
-        answers.length = prev.answers;
-        show(prev.step);
+        state.answers.length = prev.answers;
+        state.step = prev.step;
+        update(box);
       }),
     );
     // Mehrfachauswahl „Was hast du verkauft?“
-    const picks = [...box.querySelectorAll<HTMLButtonElement>('[data-pick]')];
-    const next = box.querySelector<HTMLButtonElement>('[data-next]')!;
-    picks.forEach((b) => b.addEventListener('click', () => {
-      b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
-      next.disabled = !picks.some((x) => x.getAttribute('aria-pressed') === 'true');
+    box.querySelectorAll<HTMLButtonElement>('[data-pick]').forEach((b) => b.addEventListener('click', () => {
+      const v = b.dataset.pick!;
+      state.picks = state.picks.includes(v) ? state.picks.filter((x) => x !== v) : [...state.picks, v];
+      update();
     }));
-    next.addEventListener('click', () => {
-      const chosen = picks.filter((x) => x.getAttribute('aria-pressed') === 'true').map((x) => x.dataset.pick);
-      go('name', `Verkauft: ${chosen.join(', ')}`);
-    });
-
-    const forms = [...box.querySelectorAll<HTMLFormElement>('form')];
-    const data: Record<string, string> = {};
-    forms.forEach((form) => form.addEventListener('submit', async (e) => {
+    box.querySelector('[data-next]')?.addEventListener('click', () => go(box, 'name', `Verkauft: ${state.picks.join(', ')}`));
+    // Eingaben sofort merken, damit sie in den anderen Boxen auch stehen
+    box.querySelectorAll<HTMLInputElement>('input[name]').forEach((inp) => inp.addEventListener('input', () => {
+      state.data[inp.name] = inp.value;
+      update();
+    }));
+    box.querySelectorAll<HTMLFormElement>('form').forEach((form) => form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const input = form.querySelector('input')!;
-      data[input.name] = input.value.trim();
+      state.data[input.name] = input.value.trim();
       const then = form.querySelector<HTMLElement>('[data-then]')!.dataset.then!;
-      if (then !== 'send') { go(then); return; }
-      const payload = { ...data, antworten: answers.join(' · ') };
+      if (then !== 'send') { go(box, then); return; }
+      const payload = { ...state.data, antworten: state.answers.join(' · ') };
       const endpoint = box.dataset.endpoint;
       if (endpoint) {
         try {
@@ -139,15 +167,11 @@ const uid = 'q' + Math.random().toString(36).slice(2, 8);
         const body = `Name: ${payload.name}\nTelefon: ${payload.telefon}\nE-Mail: ${payload.email}\n${payload.antworten}`;
         location.href = `mailto:${box.dataset.email}?subject=${encodeURIComponent('Bewerbung – Rückruf')}&body=${encodeURIComponent(body)}`;
       }
-      trail.length = 0;
-      show('done');
+      state.trail = [];
+      state.step = 'done';
+      update(box);
     }));
-    box.closest('dialog')?.addEventListener('close', () => {
-      trail.length = 0; answers.length = 0; forms.forEach((f) => f.reset());
-      picks.forEach((b) => b.setAttribute('aria-pressed', 'false')); next.disabled = true;
-      show('1');
-      box.dispatchEvent(new Event('typewriter:reset', { bubbles: true }));
-    });
+    render(box);
   });
 </script>
 
