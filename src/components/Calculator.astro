@@ -1,9 +1,8 @@
 ---
 import { calculator as c } from '../data/content';
-const weeksPerMonth = 4.33;
-const initial = Math.round(c.deals.default * c.days.default * weeksPerMonth * c.commissionPerDeal);
+const initial = c.deals.default * c.days.default * c.commissionPerDeal;
 ---
-<div class="calc" data-commission={c.commissionPerDeal} data-weeks={weeksPerMonth}>
+<div class="calc" data-commission={c.commissionPerDeal}>
   <div class="calc__field">
     <label for="deals">{c.deals.label}</label>
     <output id="deals-out" for="deals">{c.deals.default}</output>
@@ -27,7 +26,6 @@ const initial = Math.round(c.deals.default * c.days.default * weeksPerMonth * c.
   const root = document.querySelector<HTMLElement>('.calc');
   if (root) {
     const commission = Number(root.dataset.commission);
-    const weeks = Number(root.dataset.weeks);
     const deals = root.querySelector<HTMLInputElement>('#deals')!;
     const days = root.querySelector<HTMLInputElement>('#days')!;
     const dealsOut = root.querySelector('#deals-out')!;
@@ -40,7 +38,7 @@ const initial = Math.round(c.deals.default * c.days.default * weeksPerMonth * c.
     const update = () => {
       dealsOut.textContent = deals.value;
       daysOut.textContent = days.value;
-      const monthly = Math.round(+deals.value * +days.value * weeks * commission);
+      const monthly = +deals.value * +days.value * commission;
       result.textContent = monthly.toLocaleString('de-DE') + ' €';
       fill(deals); fill(days);
     };
