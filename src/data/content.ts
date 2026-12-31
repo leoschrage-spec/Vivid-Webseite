@@ -57,4 +57,4 @@ export const spotlight = {
 export const stickyCta = { label: 'Jetzt bewerben', href: '#bewerben' };
 
 // ---------- Leitsatz (große Typo) ----------
-export const statement = ['Dein Leben.', 'Deine Zeit.', 'Deine Karriere.'];
+export const statement = ['Dein Leben.', 'Dein Erfolg.', 'Dein Tempo.'];
