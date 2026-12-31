@@ -74,12 +74,13 @@ export const freedom = {
 };
 
 // ---------- Fragen (FAQ) ----------
-export const faq = {
+export const faq: { title: string; items: { q: string; a: string; logo?: { src: string; alt: string } }[] } = {
   title: 'Fragen.',
   items: [
     {
       q: 'Brauche ich Vertriebserfahrung?',
-      a: 'Nein. Unser Vertriebstraining gehört zu den besten in Deutschland – unterstützt von SHRS (Smart Human Resources Strategies). Wir bringen dir alles bei.',
+      a: 'Nein. Unser Vertriebstraining gehört zu den besten in Deutschland. Wir bringen dir alles bei.',
+      logo: { src: '/partner/shrs.png', alt: 'SHRS – Smart Human Resources Strategies' },
     },
     {
       q: 'Wann geht’s los?',
