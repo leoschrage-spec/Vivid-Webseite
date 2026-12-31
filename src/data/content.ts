@@ -79,7 +79,7 @@ export const faq = {
   items: [
     {
       q: 'Brauche ich Vertriebserfahrung?',
-      a: 'Nein. Wir haben eines der besten Vertriebstrainings in ganz Deutschland – und Leute, die selbst jeden Tag an der Tür stehen und dich einarbeiten. Training und Unterstützung bekommst du so lange, bis du deine Ziele erreichst.',
+      a: 'Nein. Unser Vertriebstraining gehört zu den besten in Deutschland – unterstützt von SHRS (Smart Human Resources Strategies). Wir bringen dir alles bei.',
     },
     {
       q: 'Wann geht’s los?',
