@@ -31,3 +31,11 @@ export const quiz = {
   yes: { label: 'Ja', subject: 'Bewerbung – mit Vertriebserfahrung' },
   no: { label: 'Nein', subject: 'Bewerbung – Quereinstieg' },
 };
+
+// ---------- So läuft's (4 Schritte) ----------
+export const steps = [
+  { title: 'Lernen', text: 'Wir bringen dir alles bei, bevor du an deiner ersten Tür klingelst. Vertriebserfahrung brauchst du nicht.' },
+  { title: 'Klingeln', text: 'Du bekommst dein Gebiet. Du sprichst mit Menschen über Glasfaser und Energie.' },
+  { title: 'Abschließen', text: 'Sie unterschreiben direkt – oder eben nicht. Dann geht’s zur nächsten Tür.' },
+  { title: 'Verdienen', text: `Für jeden Abschluss bekommst du ${calculator.commissionPerDeal}\u00a0€ Provision.` },
+];

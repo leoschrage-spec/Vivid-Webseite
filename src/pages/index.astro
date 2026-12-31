@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Calculator from '../components/Calculator.astro';
-import { site, calculator, quiz } from '../data/content';
+import { site, calculator, quiz, steps } from '../data/content';
 
 const mail = (subject: string) => `mailto:${site.jobsEmail}?subject=${encodeURIComponent(subject)}`;
 ---
@@ -23,6 +23,19 @@ const mail = (subject: string) => `mailto:${site.jobsEmail}?subject=${encodeURIC
       </div>
     </div>
   </section>
+
+  <section class="section section--steps">
+    <div class="container">
+      <ol class="steps">
+        {steps.map((step) => (
+          <li>
+            <h2>{step.title}</h2>
+            <p>{step.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
 </Layout>
 
 <style>
@@ -35,4 +48,10 @@ const mail = (subject: string) => `mailto:${site.jobsEmail}?subject=${encodeURIC
   .quiz__buttons a { display: grid; place-items: center; min-height: 5rem; background: #000; color: #fff; text-decoration: none; text-transform: uppercase; font-family: var(--display); font-size: clamp(2rem, 7vw, 2.75rem); transition: color .15s ease; }
   .quiz__buttons a:hover { color: var(--accent); }
   .quiz__buttons a:focus-visible { outline: 3px solid #000; outline-offset: 3px; }
+
+  .section--steps { padding-top: 0; }
+  .steps { list-style: none; margin: 0; padding: 2.5rem 0 0; border-top: 1px solid var(--line); display: grid; gap: clamp(2.5rem, 6vw, 3.5rem); }
+  .steps h2 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(2.75rem, 10vw, 4rem); line-height: 1; margin: 0 0 .75rem; }
+  .steps li:last-child h2 { color: var(--accent); }
+  .steps p { font-size: clamp(1rem, 3.6vw, 1.2rem); letter-spacing: .02em; line-height: 1.6; margin: 0; max-width: 40ch; }
 </style>
