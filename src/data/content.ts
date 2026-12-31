@@ -40,11 +40,11 @@ export const steps = [
   { title: 'Gewinnen', text: 'Du verdienst Provision für jeden Vertrag, den du abschließt – plus Preise aus Wettbewerben den ganzen Sommer über.' },
 ];
 
-// ---------- Gründer / Top-Verkäufer ----------
+// ---------- Top-Rookie ----------
 // Foto als public/team/leo.jpg ablegen und `photo` darauf setzen.
 export const spotlight = {
   visible: true,
-  eyebrow: 'Gründer von Vivid',
+  eyebrow: 'Top-Rookie',
   firstName: 'Leo',
   lastName: 'Schrage',
   amount: '10 pro Tag',
