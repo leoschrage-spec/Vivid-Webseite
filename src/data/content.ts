@@ -49,7 +49,7 @@ export const spotlight = {
   lastName: 'Schrage',
   amount: '10 pro Tag',
   note: 'Ø Abschlüsse über 3 Wochen · Persönlicher Rekord.',
-  started: 'Gestartet als Rookie',
+  started: 'Gestartet als Sales Rep',
   photo: '/team/leo.jpg',
 };
 
