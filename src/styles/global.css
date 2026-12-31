@@ -8,8 +8,9 @@
   --line: #d2d2d7;
   --text: #1d1d1f;
   --muted: #6e6e73;
-  --accent: #d4ff00; /* Akzentfarbe für Flächen (Buttons, Regler) – hier ändern */
-  --accent-ink: #4f7d00; /* dunklere Variante für Text auf Weiß */
+  --accent: #e10600; /* Racing-Rot – Akzentfarbe, hier ändern */
+  --accent-ink: #d10500; /* Rot für Text auf Weiß */
+  --accent-on-dark: #ff3b30; /* Rot für Text auf Schwarz */
   --sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter Variable', 'Helvetica Neue', Arial, sans-serif;
   --radius: 28px;
   --max: 980px;
