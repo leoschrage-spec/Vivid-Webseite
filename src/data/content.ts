@@ -87,7 +87,7 @@ export const faq = {
     },
     {
       q: 'Was kostet mich das?',
-      a: 'Nichts. Dein Training, deine Kleidung und alles, was du zum Arbeiten brauchst, bekommst du von uns. Wir erwarten nur deinen Einsatz.',
+      a: 'Nichts. Dein Training, deine Kleidung und alles, was du zum Arbeiten brauchst, bekommst du von uns. Wir erwarten nur dein Commitment.',
     },
     {
       q: 'Wie werde ich bezahlt?',
