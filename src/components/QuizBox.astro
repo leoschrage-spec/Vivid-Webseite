@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 // Rote Bewerbungs-Box: Frage → Ja: Jahre → Verkauft | Nein: Zwischenschritt → Name → Telefon → E-Mail → Danke.
 // Ohne JavaScript öffnen „Ja“/„Nein“ direkt eine Mail.
 import { site, quiz } from '../data/content';
@@ -72,7 +73,7 @@ const uid = 'q' + Math.random().toString(36).slice(2, 8);
     <label for={uid + '-email'}>{fm.email.label}</label>
     <input id={uid + '-email'} name="email" type="email" autocomplete="email" required />
     <button type="submit" class="submit" data-then="send">{fm.submit}</button>
-    <p class="privacy">{fm.privacy} <a href="/datenschutz">Datenschutz</a>.</p>
+    <p class="privacy">{fm.privacy} <a href={url('/datenschutz')}>Datenschutz</a>.</p>
   </form>
 
   <div class="step" data-step="done" hidden>

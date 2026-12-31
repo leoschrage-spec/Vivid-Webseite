@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import Layout from '../layouts/Layout.astro';
 import Calculator from '../components/Calculator.astro';
 import QuizBox from '../components/QuizBox.astro';
@@ -52,7 +53,7 @@ import { site, calculator, quiz, steps, spotlight, statement, freedom, faq, clos
       <div class="container spotlight__grid">
         <div class="spotlight__photo reveal">
           {spotlight.photo
-            ? <img src={spotlight.photo} alt={`${spotlight.firstName} ${spotlight.lastName}`} />
+            ? <img src={url(spotlight.photo)} alt={`${spotlight.firstName} ${spotlight.lastName}`} />
             : <span class="spotlight__placeholder">Foto</span>}
         </div>
         <div class="spotlight__text reveal">
@@ -82,7 +83,7 @@ import { site, calculator, quiz, steps, spotlight, statement, freedom, faq, clos
       <p class="statement__sub reveal" data-type>{freedom.text}</p>
     </div>
     <div class="photos">
-      {freedom.photos.map((ph) => <img class="reveal" src={ph.src} alt={ph.alt} loading="lazy" decoding="async" />)}
+      {freedom.photos.map((ph) => <img class="reveal" src={url(ph.src)} alt={ph.alt} loading="lazy" decoding="async" />)}
     </div>
   </section>
 
@@ -95,7 +96,7 @@ import { site, calculator, quiz, steps, spotlight, statement, freedom, faq, clos
             <dt>{item.q}</dt>
             <dd>
               {item.a}
-              {item.logo && <img class="faq__logo" src={item.logo.src} alt={item.logo.alt} loading="lazy" />}
+              {item.logo && <img class="faq__logo" src={url(item.logo.src)} alt={item.logo.alt} loading="lazy" />}
             </dd>
           </div>
         ))}

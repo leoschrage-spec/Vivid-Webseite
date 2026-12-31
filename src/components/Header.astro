@@ -1,9 +1,10 @@
 ---
+import { url } from '../lib/url';
 import { site } from '../data/content';
 ---
 <header class="header">
   <div class="container header__inner">
-    <a href="/" class="logo" aria-label={`${site.name} – zur Startseite`}>{site.name}<span class="accent">.</span></a>
+    <a href={url('/')} class="logo" aria-label={`${site.name} – zur Startseite`}>{site.name}<span class="accent">.</span></a>
   </div>
 </header>
 
