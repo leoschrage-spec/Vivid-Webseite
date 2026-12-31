@@ -16,7 +16,7 @@ export const site = {
 // ---------- Verdienstrechner ----------
 // Provision und Reglerbereiche hier anpassen.
 export const calculator = {
-  headline: ['Glasfaser verkaufen.', 'Geld verdienen.', 'So einfach ist das.'],
+  headline: ['Glasfaser verkaufen.', 'Geld verdienen.'],
   commissionPerDeal: 150, // € pro Abschluss
   deals: { min: 2, max: 10, default: 2, label: 'Abschlüsse pro Tag' },
   days: { min: 1, max: 6, default: 5, label: 'Tage pro Woche' },
