@@ -3,12 +3,12 @@ import { site } from '../data/content';
 ---
 <header class="header">
   <div class="container header__inner">
-    <a href="/" class="logo" aria-label="Vivid – zur Startseite">{site.name}<span class="gradient-text">.</span></a>
+    <a href="/" class="logo" aria-label={`${site.name} – zur Startseite`}>{site.name}<span class="accent">.</span></a>
   </div>
 </header>
 
 <style>
-  .header { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(12px); background: #0e0d14cc; border-bottom: 1px solid #ffffff10; }
-  .header__inner { display: flex; align-items: center; height: 4rem; }
-  .logo { font-weight: 800; font-size: 1.4rem; text-decoration: none; letter-spacing: -.03em; }
+  .header { border-bottom: 1px solid var(--line); }
+  .header__inner { display: flex; align-items: center; justify-content: center; height: 4.5rem; }
+  .logo { font-family: var(--display); font-size: 1.9rem; text-transform: uppercase; letter-spacing: .04em; text-decoration: none; }
 </style>

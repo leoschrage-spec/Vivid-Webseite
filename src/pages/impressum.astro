@@ -5,7 +5,7 @@ import { site } from '../data/content';
 <Layout title={`Impressum – ${site.name}`}>
   <section class="section">
     <div class="container legal">
-      <h1>Impressum</h1>
+      <h1 class="legal__title">Impressum</h1>
       <p><strong>Angaben gemäß § 5 DDG</strong></p>
       <p>[Vollständiger Name / Firma inkl. Rechtsform]<br />{site.address}</p>
       <p><strong>Kontakt</strong><br />Telefon: {site.phone}<br />E-Mail: {site.email}</p>
@@ -16,6 +16,7 @@ import { site } from '../data/content';
   </section>
 </Layout>
 <style>
-  .legal { max-width: 70ch; }
+  .legal { max-width: 70ch; font-size: .9rem; }
+  .legal__title { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(2.5rem, 8vw, 4rem); }
   .hint { color: var(--muted); font-style: italic; }
 </style>

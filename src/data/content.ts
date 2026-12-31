@@ -13,21 +13,15 @@ export const site = {
   address: '[Straße Nr.], [PLZ Ort]',
 };
 
-export const hero = {
-  eyebrow: 'Door-to-Door-Vertrieb · Telekommunikation & Energie',
-  headline: 'Dein Leben, dein Erfolg,',
-  highlight: 'dein Tempo.',
-};
-
 // ---------- Verdienstrechner ----------
 // Provision und Reglerbereiche hier anpassen.
 export const calculator = {
   headline: ['Glasfaser verkaufen.', 'Geld verdienen.', 'So einfach ist das.'],
   commissionPerDeal: 150, // € pro Abschluss
-  deals: { min: 2, max: 10, default: 3, label: 'Abschlüsse pro Tag' },
+  deals: { min: 2, max: 10, default: 2, label: 'Abschlüsse pro Tag' },
   days: { min: 1, max: 6, default: 5, label: 'Tage pro Woche' },
-  resultLabel: 'Dein mögliches Monatseinkommen',
-  disclaimer: 'Beispielrechnung. Individuelle Ergebnisse variieren.',
+  resultLabel: 'Deine mögliche Provision pro Monat',
+  disclaimer: 'Beispielrechnung für selbstständige Vertriebspartner. Individuelle Ergebnisse variieren.',
 };
 
 // ---------- Ja/Nein-Frage ----------
