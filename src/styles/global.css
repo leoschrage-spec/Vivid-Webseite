@@ -31,6 +31,10 @@ p { margin: 0 0 1em; }
 
 a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
+/* Schreibmaschine (siehe src/scripts/typewriter.ts) */
+.tw-caret { display: inline-block; width: .55em; height: 1.05em; margin-left: .05em; vertical-align: -.15em; background: currentColor; }
+.tw-typing .cursor { visibility: hidden; }
+
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }

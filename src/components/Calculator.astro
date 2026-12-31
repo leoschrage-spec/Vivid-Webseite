@@ -20,7 +20,7 @@ const initial = c.deals.default * c.days.default * c.commissionPerDeal;
     <output id="result" aria-live="polite">{initial.toLocaleString('de-DE')} €</output>
   </div>
 </div>
-<p class="calc__note">{c.disclaimer} Annahme: {c.commissionPerDeal} € pro Abschluss.</p>
+<p class="calc__note" data-type>{c.disclaimer} Annahme: {c.commissionPerDeal} € pro Abschluss.</p>
 
 <script>
   const root = document.querySelector<HTMLElement>('.calc');

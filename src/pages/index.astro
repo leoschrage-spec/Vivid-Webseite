@@ -56,10 +56,10 @@ import { site, calculator, quiz, steps, spotlight, statement, freedom, faq, clos
             : <span class="spotlight__placeholder">Foto</span>}
         </div>
         <div class="spotlight__text reveal">
-          <p class="eyebrow">{spotlight.eyebrow}</p>
+          <p class="eyebrow" data-type>{spotlight.eyebrow}</p>
           <h2 class="spotlight__name">{spotlight.firstName} {spotlight.lastName}</h2>
           <p class="spotlight__amount">{spotlight.amount}</p>
-          <p class="spotlight__note">{spotlight.note}</p>
+          <p class="spotlight__note" data-type>{spotlight.note}</p>
           <dl class="spotlight__facts">
             {spotlight.facts.map((f) => (
               <div>
@@ -79,7 +79,7 @@ import { site, calculator, quiz, steps, spotlight, statement, freedom, faq, clos
       <p class="statement__text reveal">
         {statement.map((line, i) => <span class={i === statement.length - 1 ? 'accent' : ''}>{line}</span>)}
       </p>
-      <p class="statement__sub reveal">{freedom.text}</p>
+      <p class="statement__sub reveal" data-type>{freedom.text}</p>
     </div>
     <div class="photos">
       {freedom.photos.map((ph) => <img class="reveal" src={ph.src} alt={ph.alt} loading="lazy" decoding="async" />)}
@@ -106,7 +106,7 @@ import { site, calculator, quiz, steps, spotlight, statement, freedom, faq, clos
   <section class="closing section" id="los">
     <div class="narrow">
       <h2 class="closing__title reveal">{closing.headline.map((line, i) => <span class={i === closing.headline.length - 1 ? 'accent' : ''}>{line}</span>)}</h2>
-      <p class="closing__sub reveal">{closing.sub}</p>
+      <p class="closing__sub reveal" data-type>{closing.sub}</p>
       <div class="reveal"><QuizBox /></div>
       <p class="closing__note">{calculator.disclaimer}</p>
     </div>
@@ -124,6 +124,7 @@ import { site, calculator, quiz, steps, spotlight, statement, freedom, faq, clos
 </Layout>
 
 <script>
+  import '../scripts/typewriter';
   // „Jetzt bewerben“ öffnet das Bewerbungsfenster (ohne JavaScript springt der Link zum Ende der Seite)
   {
     const dlg = document.getElementById('apply') as HTMLDialogElement | null;
@@ -136,6 +137,7 @@ import { site, calculator, quiz, steps, spotlight, statement, freedom, faq, clos
   }
 </script>
 <script>
+  import '../scripts/typewriter';
   {
     // Leiste erst zeigen, wenn die Ja/Nein-Frage oben aus dem Bild ist – und am Ende wieder ausblenden.
     const quiz = document.getElementById('bewerben');

@@ -10,15 +10,15 @@ const fWords = f.question.split(' ');
 ---
 <div class="redbox" data-quiz>
   <div class="step" data-step="1">
-    <p class="q"><span aria-hidden="true">&gt; </span>{words.slice(0, -1).join(' ')} <span class="nowrap">{words.at(-1)}{cursor && <span class="cursor" aria-hidden="true"></span>}</span></p>
+    <p class="q" data-type><span aria-hidden="true">&gt; </span>{words.slice(0, -1).join(' ')} <span class="nowrap">{words.at(-1)}{cursor && <span class="cursor" aria-hidden="true"></span>}</span></p>
     <div class="buttons">
       <a href={mail(quiz.yes.subject)}>{quiz.yes.label}</a>
       <a href={mail(quiz.no.subject)} data-no>{quiz.no.label}</a>
     </div>
   </div>
   <div class="step" data-step="2" hidden>
-    <p class="fact" tabindex="-1">{f.fact}</p>
-    <p class="q"><span aria-hidden="true">&gt; </span>{fWords.slice(0, -1).join(' ')} <span class="nowrap">{fWords.at(-1)}<span class="cursor" aria-hidden="true"></span></span></p>
+    <p class="fact" tabindex="-1" data-type>{f.fact}</p>
+    <p class="q" data-type><span aria-hidden="true">&gt; </span>{fWords.slice(0, -1).join(' ')} <span class="nowrap">{fWords.at(-1)}<span class="cursor" aria-hidden="true"></span></span></p>
     <div class="buttons">
       <a href={mail(f.yes.subject)}>{f.yes.label}</a>
       <button type="button" data-back>{f.no.label}</button>
@@ -40,7 +40,7 @@ const fWords = f.question.split(' ');
       if (dlg) dlg.close();
       two.hidden = true; one.hidden = false;
     });
-    box.closest('dialog')?.addEventListener('close', () => { two.hidden = true; one.hidden = false; });
+    box.closest('dialog')?.addEventListener('close', () => { two.hidden = true; one.hidden = false; box.dispatchEvent(new Event('typewriter:reset', { bubbles: true })); });
   });
 </script>
 
