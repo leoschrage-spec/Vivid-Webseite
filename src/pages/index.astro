@@ -51,6 +51,14 @@ const mail = (subject: string) => `mailto:${site.jobsEmail}?subject=${encodeURIC
         <h2 class="spotlight__name">{spotlight.firstName} {spotlight.lastName}</h2>
         <p class="spotlight__amount">{spotlight.amount}</p>
         <p class="spotlight__note">{spotlight.note}</p>
+        <dl class="spotlight__facts">
+          {spotlight.facts.map((f) => (
+            <div>
+              <dt>{f.label}</dt>
+              <dd>{f.value}</dd>
+            </div>
+          ))}
+        </dl>
         {spotlight.started && <span class="spotlight__started">{spotlight.started}</span>}
       </div>
     </section>
@@ -108,7 +116,10 @@ const mail = (subject: string) => `mailto:${site.jobsEmail}?subject=${encodeURIC
   .spotlight__amount { font-size: clamp(2.75rem, 11vw, 4.5rem); line-height: 1.1; margin: 0 0 1rem; color: var(--accent); text-transform: uppercase; }
   .spotlight__note { text-transform: uppercase; letter-spacing: .14em; font-size: .7rem; color: var(--muted); margin: 0; }
 
-  .spotlight__started { display: inline-block; margin-top: 1.25rem; padding: .45rem .8rem; border: 1px solid var(--accent); color: var(--accent); font-size: .7rem; text-transform: uppercase; letter-spacing: .16em; }
+  .spotlight__facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 2rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  .spotlight__facts dt { text-transform: uppercase; letter-spacing: .14em; font-size: .65rem; color: var(--muted); margin-bottom: .35rem; }
+  .spotlight__facts dd { margin: 0; font-family: var(--display); font-size: clamp(1.75rem, 7vw, 2.5rem); line-height: 1; text-transform: uppercase; }
+  .spotlight__started { display: inline-block; margin-top: 1.75rem; padding: .45rem .8rem; border: 1px solid var(--accent); color: var(--accent); font-size: .7rem; text-transform: uppercase; letter-spacing: .16em; }
   .statement { border-top: 1px solid var(--line); }
   .statement__text { font-family: var(--display); text-transform: uppercase; font-size: clamp(3.25rem, 14vw, 6rem); line-height: .95; margin: 0; }
   .statement__text span { display: block; }

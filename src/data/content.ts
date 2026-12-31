@@ -49,6 +49,11 @@ export const spotlight = {
   lastName: 'Schrage',
   amount: '2.371+',
   note: 'Neukunden · Lifetime.',
+  facts: [
+    { label: 'Gestartet mit', value: '18' },
+    { label: 'Alter', value: '23' },
+    { label: 'Erfahrung', value: '5 Jahre' },
+  ],
   started: 'Gestartet als Sales Rep',
   photo: '/team/leo.jpg',
 };
