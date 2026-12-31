@@ -1,0 +1,60 @@
+---
+// Rote Ja/Nein-Box. „Nein“ zeigt einen zweiten Schritt (ohne JavaScript öffnet „Nein“ direkt die Mail).
+import { site, quiz } from '../data/content';
+interface Props { cursor?: boolean }
+const { cursor = false } = Astro.props;
+const mail = (subject: string) => `mailto:${site.jobsEmail}?subject=${encodeURIComponent(subject)}`;
+const words = quiz.question.split(' ');
+const f = quiz.followUp;
+const fWords = f.question.split(' ');
+---
+<div class="redbox" data-quiz>
+  <div class="step" data-step="1">
+    <p class="q"><span aria-hidden="true">&gt; </span>{words.slice(0, -1).join(' ')} <span class="nowrap">{words.at(-1)}{cursor && <span class="cursor" aria-hidden="true"></span>}</span></p>
+    <div class="buttons">
+      <a href={mail(quiz.yes.subject)}>{quiz.yes.label}</a>
+      <a href={mail(quiz.no.subject)} data-no>{quiz.no.label}</a>
+    </div>
+  </div>
+  <div class="step" data-step="2" hidden>
+    <p class="fact" tabindex="-1">{f.fact}</p>
+    <p class="q"><span aria-hidden="true">&gt; </span>{fWords.slice(0, -1).join(' ')} <span class="nowrap">{fWords.at(-1)}<span class="cursor" aria-hidden="true"></span></span></p>
+    <div class="buttons">
+      <a href={mail(f.yes.subject)}>{f.yes.label}</a>
+      <button type="button" data-back>{f.no.label}</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-quiz]').forEach((box) => {
+    const one = box.querySelector<HTMLElement>('[data-step="1"]')!;
+    const two = box.querySelector<HTMLElement>('[data-step="2"]')!;
+    box.querySelector('[data-no]')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      one.hidden = true; two.hidden = false;
+      two.querySelector<HTMLElement>('.fact')?.focus();
+    });
+    box.querySelector('[data-back]')?.addEventListener('click', () => {
+      const dlg = box.closest('dialog');
+      if (dlg) dlg.close();
+      two.hidden = true; one.hidden = false;
+    });
+    box.closest('dialog')?.addEventListener('close', () => { two.hidden = true; one.hidden = false; });
+  });
+</script>
+
+<style>
+  .redbox { background: var(--accent); color: #000; padding: clamp(1.5rem, 4vw, 2.25rem); }
+  .q { text-transform: uppercase; font-size: clamp(1.15rem, 4vw, 1.5rem); letter-spacing: .06em; line-height: 1.35; margin: 0 0 1.5rem; }
+  .fact { font-family: var(--display); text-transform: uppercase; font-size: clamp(2rem, 8vw, 3rem); line-height: 1.12; margin: 0 0 1.5rem; color: #fff; outline: none; }
+  .buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .buttons a, .buttons button { display: grid; place-items: center; min-height: 5rem; background: #000; color: #fff; border: 0; text-decoration: none; text-transform: uppercase; font-family: var(--display); font-size: clamp(2.25rem, 8vw, 3rem); cursor: pointer; transition: color .15s ease; }
+  .buttons a:hover, .buttons button:hover { color: var(--accent); }
+  .buttons a:focus-visible, .buttons button:focus-visible { outline: 3px solid #000; outline-offset: 3px; }
+  .nowrap { white-space: nowrap; }
+  .cursor { display: inline-block; width: .55em; height: 1.05em; margin-left: .15em; vertical-align: -.15em; background: #000; }
+  @media (prefers-reduced-motion: no-preference) { .cursor { animation: blink 1s steps(1) infinite; } }
+  @keyframes blink { 50% { opacity: 0; } }
+  [hidden] { display: none !important; }
+</style>

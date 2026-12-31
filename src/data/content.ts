@@ -30,6 +30,13 @@ export const quiz = {
   question: 'Hast du bereits Erfahrung im Vertrieb?',
   yes: { label: 'Ja', subject: 'Bewerbung – mit Vertriebserfahrung' },
   no: { label: 'Nein', subject: 'Bewerbung – Quereinstieg' },
+  // Zweiter Schritt, wenn jemand „Nein“ drückt
+  followUp: {
+    fact: 'Keine unserer Führungskräfte hatte jemals einen Monat unter fünfstellig.',
+    question: 'Willst du auch so konstant im Vertrieb werden?',
+    yes: { label: 'Ja', subject: 'Bewerbung – Quereinstieg' },
+    no: { label: 'Nein' },
+  },
 };
 
 // ---------- So läuft's (4 Schritte) ----------
