@@ -16,7 +16,7 @@ export const site = {
 // ---------- Verdienstrechner ----------
 // Provision und Reglerbereiche hier anpassen.
 export const calculator = {
-  headline: ['Produkte verkaufen.', 'Geld verdienen.'],
+  headline: ['Produkte verkaufen.', 'Geld verdienen.', 'Ganz simpel.'],
   commissionPerDeal: 150, // € pro Abschluss
   deals: { min: 2, max: 10, step: 1, default: 6, label: 'Abschlüsse pro Tag' },
   days: { min: 0, max: 25, step: 5, default: 15, label: 'Arbeitstage im Monat' },
