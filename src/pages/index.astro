@@ -125,8 +125,34 @@ const mail = (subject: string) => `mailto:${site.jobsEmail}?subject=${encodeURIC
   </section>
 
   <div class="sticky-cta"><a href="#los">{stickyCta.label}</a></div>
+
+  <dialog class="apply" id="apply" aria-labelledby="apply-title">
+    <div class="apply__head">
+      <p class="apply__title" id="apply-title">Learn to be {site.name}.</p>
+      <button type="button" class="apply__close" data-close aria-label="Schließen">✕</button>
+    </div>
+    <div class="redbox">
+      <p class="redbox__question"><span aria-hidden="true">&gt; </span>{quiz.question.split(' ').slice(0, -1).join(' ')} <span class="nowrap">{quiz.question.split(' ').at(-1)}<span class="cursor" aria-hidden="true"></span></span></p>
+      <div class="redbox__buttons">
+        <a href={mail(quiz.yes.subject)}>{quiz.yes.label}</a>
+        <a href={mail(quiz.no.subject)}>{quiz.no.label}</a>
+      </div>
+    </div>
+  </dialog>
 </Layout>
 
+<script>
+  // „Jetzt bewerben“ öffnet das Bewerbungsfenster (ohne JavaScript springt der Link zum Ende der Seite)
+  {
+    const dlg = document.getElementById('apply') as HTMLDialogElement | null;
+    const open = document.querySelector('.sticky-cta a');
+    if (dlg && open && typeof dlg.showModal === 'function') {
+      open.addEventListener('click', (e) => { e.preventDefault(); dlg.showModal(); });
+      dlg.querySelector('[data-close]')?.addEventListener('click', () => dlg.close());
+      dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    }
+  }
+</script>
 <script>
   {
     // Leiste erst zeigen, wenn die Ja/Nein-Frage oben aus dem Bild ist – und am Ende wieder ausblenden.
@@ -230,6 +256,19 @@ const mail = (subject: string) => `mailto:${site.jobsEmail}?subject=${encodeURIC
   .closing__title span { display: block; }
   .closing__sub { color: var(--accent); font-size: clamp(1rem, 3.8vw, 1.2rem); line-height: 1.6; max-width: 34rem; margin: 0 0 2.5rem; }
   .closing__note { margin: 2.5rem 0 0; font-size: .72rem; color: var(--muted); }
+
+  .apply { width: min(100% - 1.5rem, 640px); max-width: none; padding: clamp(1.25rem, 5vw, 2rem); border: 1px solid #3a3a3a; background: #000; color: #fff; }
+  .apply::backdrop { background: rgba(0, 0, 0, .72); }
+  .apply__head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .apply__title { font-family: var(--display); text-transform: uppercase; font-size: clamp(1.9rem, 8vw, 2.75rem); line-height: 1; margin: 0; }
+  .apply__close { flex: none; align-self: stretch; width: 3.5rem; padding: 0; background: #000; color: #fff; border: 1px solid #fff; border-bottom: 0; font: inherit; font-size: 1.4rem; line-height: 1; cursor: pointer; }
+  .nowrap { white-space: nowrap; }
+  .apply__close:hover { background: #fff; color: #000; }
+  .apply__close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .apply .redbox { margin-top: 0; }
+  .cursor { display: inline-block; width: .55em; height: 1.05em; margin-left: .15em; vertical-align: -.15em; background: #000; }
+  @media (prefers-reduced-motion: no-preference) { .cursor { animation: blink 1s steps(1) infinite; } }
+  @keyframes blink { 50% { opacity: 0; } }
 
   .sticky-cta { position: fixed; left: .6rem; right: .6rem; bottom: .6rem; z-index: 20; transform: translateY(150%); transition: transform .25s ease; }
   .sticky-cta.is-visible { transform: none; }
