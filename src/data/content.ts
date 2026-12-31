@@ -63,3 +63,12 @@ export const stickyCta = { label: 'Jetzt bewerben', href: '#bewerben' };
 
 // ---------- Leitsatz (große Typo) ----------
 export const statement = ['Dein Leben.', 'Deine Karriere.', 'Dein Tempo.'];
+
+// ---------- Freiheit (Bilder unter dem Leitsatz) ----------
+export const freedom = {
+  text: 'Du entscheidest, wann und wie lange du arbeitest. Vollgas im Sommer oder ein paar Tage im Monat – den Rest der Zeit gehört dir.',
+  photos: [
+    { src: '/lifestyle/chalet.jpg', alt: 'Chalet mit Pool in den Bergen' },
+    { src: '/lifestyle/stadion.jpg', alt: 'Abend im Fußballstadion' },
+  ],
+};
