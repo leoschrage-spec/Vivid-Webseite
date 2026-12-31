@@ -47,8 +47,8 @@ export const spotlight = {
   eyebrow: 'Head of Sales',
   firstName: 'Leo',
   lastName: 'Schrage',
-  amount: '5 am Tag',
-  note: 'Ø Abschlüsse über 3 Wochen · Persönlicher Rekord.',
+  amount: '2.371+',
+  note: 'Neukunden · Lifetime.',
   started: 'Gestartet als Sales Rep',
   photo: '/team/leo.jpg',
 };
