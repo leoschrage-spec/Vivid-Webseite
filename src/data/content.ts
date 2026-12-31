@@ -34,8 +34,8 @@ export const quiz = {
 
 // ---------- So läuft's (4 Schritte) ----------
 export const steps = [
-  { title: 'Lernen', text: 'Wir bringen dir alles bei, bevor du an deine erste Tür klopfst. Keine Vertriebserfahrung nötig.' },
-  { title: 'Klopfen', text: 'Du bekommst ein Wohngebiet. Du sprichst mit den Menschen dort.' },
+  { title: 'Lernen', text: 'Wir bringen dir alles bei, bevor du an deiner ersten Tür klingelst. Keine Vertriebserfahrung nötig.' },
+  { title: 'Klingeln', text: 'Du bekommst ein Wohngebiet. Du sprichst mit den Menschen dort.' },
   { title: 'Abschließen', text: 'Sie unterschreiben direkt – oder eben nicht. Dann geht’s zur nächsten Tür.' },
   { title: 'Gewinnen', text: 'Du verdienst Provision für jeden Vertrag, den du abschließt – plus Preise aus Wettbewerben den ganzen Sommer über.' },
 ];
@@ -49,7 +49,7 @@ export const spotlight = {
   lastName: 'Schrage',
   amount: '10 pro Tag',
   note: 'Ø Abschlüsse über 3 Wochen · Persönlicher Rekord.',
-  started: 'Gestartet · [Monat Jahr]', // z. B. 'Gestartet · Juni 2025'
+  started: 'Gestartet in [Ort]', // z. B. 'Gestartet in Hamburg'
   photo: '/team/leo.jpg',
 };
 
