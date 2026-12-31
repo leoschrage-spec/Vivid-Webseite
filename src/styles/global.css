@@ -8,9 +8,9 @@
   --line: #d2d2d7;
   --text: #1d1d1f;
   --muted: #6e6e73;
-  --accent: #e10600; /* Racing-Rot – Akzentfarbe, hier ändern */
-  --accent-ink: #d10500; /* Rot für Text auf Weiß */
-  --accent-on-dark: #ff3b30; /* Rot für Text auf Schwarz */
+  --accent: #0071e3; /* Blau – Akzentfarbe, hier ändern */
+  --accent-ink: #0071e3; /* Blau für Text auf Weiß */
+  --accent-on-dark: #2997ff; /* Blau für Text auf Schwarz */
   --sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter Variable', 'Helvetica Neue', Arial, sans-serif;
   --radius: 28px;
   --max: 980px;
@@ -19,7 +19,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; background: #f5f5f7; color: var(--text); line-height: 1.5; letter-spacing: -0.011em; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body { margin: 0; background: #fff; color: var(--text); line-height: 1.5; letter-spacing: -0.011em; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 a { color: inherit; }
 h1, h2, h3 { margin: 0 0 .5em; line-height: 1.08; letter-spacing: -0.03em; font-weight: 700; }
 p { margin: 0 0 1em; }
