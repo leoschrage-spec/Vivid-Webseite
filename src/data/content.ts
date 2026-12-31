@@ -47,7 +47,7 @@ export const spotlight = {
   eyebrow: 'Top-Rookie',
   firstName: 'Leo',
   lastName: 'Schrage',
-  amount: '10 pro Tag',
+  amount: '5 am Tag',
   note: 'Ø Abschlüsse über 3 Wochen · Persönlicher Rekord.',
   started: 'Gestartet als Sales Rep',
   photo: '/team/leo.jpg',
