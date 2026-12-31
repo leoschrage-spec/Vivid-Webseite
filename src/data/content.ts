@@ -9,6 +9,8 @@ export const site = {
     'Vivid ist dein Partner im Door-to-Door-Vertrieb für Telekommunikations- und Energieprodukte. Wir suchen Vertriebstalente und Projektpartner, die mit uns wachsen wollen.',
   email: 'hallo@vivid.example',
   jobsEmail: 'karriere@vivid.example',
+  // Adresse, an die das Bewerbungsformular gesendet wird (z. B. Formspree). Leer = Formular öffnet eine Mail.
+  formEndpoint: '',
   phone: '+49 000 0000000',
   address: '[Straße Nr.], [PLZ Ort]',
 };
@@ -30,12 +32,22 @@ export const quiz = {
   question: 'Hast du bereits Erfahrung im Vertrieb?',
   yes: { label: 'Ja', subject: 'Bewerbung – mit Vertriebserfahrung' },
   no: { label: 'Nein', subject: 'Bewerbung – Quereinstieg' },
-  // Zweiter Schritt, wenn jemand „Nein“ drückt
+  // Zweiter Schritt nach „Nein“
   followUp: {
     fact: 'Unsere Führungskräfte erzielen 150 bis 200 Neukunden im Monat.',
     question: 'Ist das etwas, das du anstrebst?',
-    yes: { label: 'Ja', subject: 'Bewerbung – Quereinstieg' },
-    no: { label: 'Nein' },
+    yes: 'Ich strebe das an',
+    no: 'Scheint unerreichbar',
+  },
+  // Formular – kommt nach jeder Antwort
+  form: {
+    title: 'Deine Daten. Wir rufen dich an.',
+    name: 'Name',
+    email: 'E-Mail',
+    phone: 'Telefon',
+    submit: 'Absenden',
+    privacy: 'Mit dem Absenden gilt unser',
+    thanks: 'Danke. Wir rufen dich an.',
   },
 };
 
