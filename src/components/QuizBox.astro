@@ -91,6 +91,7 @@ const uid = 'q' + Math.random().toString(36).slice(2, 8);
   <div class="step" data-step="failed" hidden>
     <p class="q"><span aria-hidden="true">&gt; </span>{fm.failed}</p>
     <p class="hint">{fm.failedHint} <a href={`mailto:${site.jobsEmail}`}>{site.jobsEmail}</a>.</p>
+    <p class="hint reason" data-reason></p>
     <pre class="summary" data-summary></pre>
     <div class="buttons buttons--stack">
       <button type="button" data-copy>{fm.copy}</button>
@@ -195,7 +196,7 @@ const uid = 'q' + Math.random().toString(36).slice(2, 8);
       const btn = form.querySelector<HTMLButtonElement>('.submit')!;
       const label = btn.textContent;
       btn.disabled = true; btn.textContent = box.dataset.sending ?? '…';
-      let sent = false;
+      let sent = false, reason = '';
       try {
         const res = await fetch(box.dataset.endpoint!, {
           method: 'POST',
@@ -204,7 +205,9 @@ const uid = 'q' + Math.random().toString(36).slice(2, 8);
         });
         const json = await res.json().catch(() => ({}));
         sent = res.ok && String(json.success) === 'true';
-      } catch { sent = false; }
+        if (!sent) reason = `Antwort des Mail-Dienstes (${res.status}): ${json.message ?? 'keine Nachricht'}`;
+      } catch (err) { sent = false; reason = `Mail-Dienst nicht erreichbar: ${err instanceof Error ? err.message : err}`; }
+      document.querySelectorAll<HTMLElement>('[data-reason]').forEach((el) => { el.textContent = reason; });
       btn.disabled = false; btn.textContent = label;
       // Nur „Danke“ zeigen, wenn es wirklich angekommen ist
       state.trail = sent ? [] : [...state.trail, { step: state.step, answers: state.answers.length }];
