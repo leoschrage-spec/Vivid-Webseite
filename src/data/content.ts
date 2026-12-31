@@ -8,7 +8,7 @@ export const site = {
   description:
     'Vivid ist dein Partner im Door-to-Door-Vertrieb für Telekommunikations- und Energieprodukte. Wir suchen Vertriebstalente und Projektpartner, die mit uns wachsen wollen.',
   email: 'hallo@vivid.example',
-  jobsEmail: 'karriere@vivid.example',
+  jobsEmail: 'leoschrage905@gmail.com',
   // Adresse, an die das Bewerbungsformular gesendet wird (z. B. Formspree). Leer = Formular öffnet eine Mail.
   formEndpoint: '',
   phone: '+49 000 0000000',
