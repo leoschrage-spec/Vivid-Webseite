@@ -1,5 +1,5 @@
 ---
-// Rote Bewerbungs-Box: Frage → Ja: Jahre → Verkauft | Nein: Zwischenschritt → Formular → Danke.
+// Rote Bewerbungs-Box: Frage → Ja: Jahre → Verkauft | Nein: Zwischenschritt → Name → Telefon → E-Mail → Danke.
 // Ohne JavaScript öffnen „Ja“/„Nein“ direkt eine Mail.
 import { site, quiz } from '../data/content';
 interface Props { cursor?: boolean }
@@ -28,8 +28,8 @@ const uid = 'q' + Math.random().toString(36).slice(2, 8);
     <p class="fact" data-type>{f.fact}</p>
     <p class="q" data-type><span aria-hidden="true">&gt; </span>{q2a} <span class="nowrap">{q2b}<span class="cursor" aria-hidden="true"></span></span></p>
     <div class="buttons buttons--stack">
-      <button type="button" data-go="form" data-answer="Ziel: Ich strebe das an">{f.yes}</button>
-      <button type="button" data-go="form" data-answer="Ziel: Scheint unerreichbar">{f.no}</button>
+      <button type="button" data-go="name" data-answer="Ziel: Ich strebe das an">{f.yes}</button>
+      <button type="button" data-go="name" data-answer="Ziel: Scheint unerreichbar">{f.no}</button>
     </div>
   </div>
 
@@ -50,16 +50,28 @@ const uid = 'q' + Math.random().toString(36).slice(2, 8);
     <button type="button" class="next" data-next disabled>{quiz.sold.next}</button>
   </div>
 
-  <form class="step form" data-step="form" hidden>
+  <form class="step form" data-step="name" data-field="name" hidden>
     <button type="button" class="back" data-back>{quiz.back}</button>
-    <p class="q" data-type><span aria-hidden="true">&gt; </span>{fm.title}</p>
-    <label for={uid + '-n'}>{fm.name}</label>
-    <input id={uid + '-n'} name="name" autocomplete="name" required />
-    <label for={uid + '-e'}>{fm.email}</label>
-    <input id={uid + '-e'} name="email" type="email" autocomplete="email" required />
-    <label for={uid + '-t'}>{fm.phone}</label>
-    <input id={uid + '-t'} name="telefon" type="tel" autocomplete="tel" required />
-    <button type="submit" class="submit">{fm.submit}</button>
+    <p class="q" data-type><span aria-hidden="true">&gt; </span>{fm.name.intro}<span class="cursor" aria-hidden="true"></span></p>
+    <label for={uid + '-name'}>{fm.name.label}</label>
+    <input id={uid + '-name'} name="name" type="text" autocomplete="name" required />
+    <button type="submit" class="submit" data-then="phone">{fm.next}</button>
+  </form>
+
+  <form class="step form" data-step="phone" data-field="telefon" hidden>
+    <button type="button" class="back" data-back>{quiz.back}</button>
+    <p class="q" data-type><span aria-hidden="true">&gt; </span>{fm.phone.intro}<span class="cursor" aria-hidden="true"></span></p>
+    <label for={uid + '-phone'}>{fm.phone.label}</label>
+    <input id={uid + '-phone'} name="telefon" type="tel" autocomplete="tel" required />
+    <button type="submit" class="submit" data-then="email">{fm.next}</button>
+  </form>
+
+  <form class="step form" data-step="email" data-field="email" hidden>
+    <button type="button" class="back" data-back>{quiz.back}</button>
+    <p class="q" data-type><span aria-hidden="true">&gt; </span>{fm.email.intro}<span class="cursor" aria-hidden="true"></span></p>
+    <label for={uid + '-email'}>{fm.email.label}</label>
+    <input id={uid + '-email'} name="email" type="email" autocomplete="email" required />
+    <button type="submit" class="submit" data-then="send">{fm.submit}</button>
     <p class="privacy">{fm.privacy} <a href="/datenschutz">Datenschutz</a>.</p>
   </form>
 
@@ -106,28 +118,32 @@ const uid = 'q' + Math.random().toString(36).slice(2, 8);
     }));
     next.addEventListener('click', () => {
       const chosen = picks.filter((x) => x.getAttribute('aria-pressed') === 'true').map((x) => x.dataset.pick);
-      go('form', `Verkauft: ${chosen.join(', ')}`);
+      go('name', `Verkauft: ${chosen.join(', ')}`);
     });
 
-    const form = box.querySelector<HTMLFormElement>('form')!;
-    form.addEventListener('submit', async (e) => {
+    const forms = [...box.querySelectorAll<HTMLFormElement>('form')];
+    const data: Record<string, string> = {};
+    forms.forEach((form) => form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
-      data.antworten = answers.join(' · ');
+      const input = form.querySelector('input')!;
+      data[input.name] = input.value.trim();
+      const then = form.querySelector<HTMLElement>('[data-then]')!.dataset.then!;
+      if (then !== 'send') { go(then); return; }
+      const payload = { ...data, antworten: answers.join(' · ') };
       const endpoint = box.dataset.endpoint;
       if (endpoint) {
         try {
-          await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+          await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) });
         } catch { /* trotzdem bestätigen */ }
       } else {
-        const body = `Name: ${data.name}\nE-Mail: ${data.email}\nTelefon: ${data.telefon}\n${data.antworten}`;
+        const body = `Name: ${payload.name}\nTelefon: ${payload.telefon}\nE-Mail: ${payload.email}\n${payload.antworten}`;
         location.href = `mailto:${box.dataset.email}?subject=${encodeURIComponent('Bewerbung – Rückruf')}&body=${encodeURIComponent(body)}`;
       }
       trail.length = 0;
       show('done');
-    });
+    }));
     box.closest('dialog')?.addEventListener('close', () => {
-      trail.length = 0; answers.length = 0; form.reset();
+      trail.length = 0; answers.length = 0; forms.forEach((f) => f.reset());
       picks.forEach((b) => b.setAttribute('aria-pressed', 'false')); next.disabled = true;
       show('1');
       box.dispatchEvent(new Event('typewriter:reset', { bubbles: true }));
@@ -158,6 +174,7 @@ const uid = 'q' + Math.random().toString(36).slice(2, 8);
   .buttons a:focus-visible, .buttons button:focus-visible, .submit:focus-visible { outline: 3px solid #000; outline-offset: 3px; }
 
   .form { display: grid; }
+  .form .back { justify-self: start; }
   .form label { text-transform: uppercase; letter-spacing: .16em; font-size: .72rem; margin: 0 0 .4rem; }
   .form input { width: 100%; min-height: 3.25rem; margin: 0 0 1.1rem; padding: 0 .9rem; background: #000; color: #fff; border: 0; border-radius: 0; font: inherit; font-size: 1.05rem; }
   .form input:focus-visible { outline: 3px solid #fff; outline-offset: 0; }

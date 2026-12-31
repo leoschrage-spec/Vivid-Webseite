@@ -48,11 +48,12 @@ export const quiz = {
   },
   back: '← Zurück',
   // Formular – kommt nach jeder Antwort
+  // Kontaktdaten in drei Schritten
   form: {
-    title: 'Deine Daten. Wir rufen dich an.',
-    name: 'Name',
-    email: 'E-Mail',
-    phone: 'Telefon',
+    name: { intro: 'Wir sind Vivid. Du bist?', label: 'Name' },
+    phone: { intro: 'Wir rufen dich an.', label: 'Telefon' },
+    email: { intro: 'Wir schicken dir alles schriftlich per Mail.', label: 'E-Mail' },
+    next: 'Weiter →',
     submit: 'Absenden',
     privacy: 'Mit dem Absenden gilt unser',
     thanks: 'Danke. Wir rufen dich an.',
