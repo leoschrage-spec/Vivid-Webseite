@@ -83,7 +83,7 @@ export const faq: { title: string; items: { q: string; a: string; logo?: { src: 
     },
     {
       q: 'Wann geht’s los?',
-      a: 'Die meisten sind von April bis Oktober unterwegs. Du kannst früher anfangen oder länger bleiben, um deine Ziele zu erreichen.',
+      a: 'Jeden Monat gibt es 2 Onboarding-Termine. Such dir einfach den aus, der dir am besten passt.',
     },
     {
       q: 'Was kostet mich das?',
