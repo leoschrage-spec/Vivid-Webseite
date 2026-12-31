@@ -101,3 +101,10 @@ export const closing = {
   headline: ['Learn', 'to be', 'Vivid.'],
   sub: 'Neu bei Vivid? Bewirb dich hier – das nächste Onboarding ist schon diesen Monat.',
 };
+
+// ---------- Zahlen (schwarzer Abschnitt, zählen beim Scrollen hoch) ----------
+export const stats = [
+  { value: 150, suffix: ' €', label: 'Provision pro Abschluss' },
+  { value: 0, suffix: ' €', label: 'Startkosten für dich' },
+  { value: 2, suffix: '', label: 'Onboarding-Termine jeden Monat' },
+];
