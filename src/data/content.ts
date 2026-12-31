@@ -77,11 +77,11 @@ export const steps = [
   { title: 'Ernten', text: 'Du verdienst Provision für jeden Vertrag, den du abschließt – plus Preise aus Wettbewerben den ganzen Sommer über.' },
 ];
 
-// ---------- Head of Sales ----------
+// ---------- Hall of Fame ----------
 // Foto als public/team/leo.jpg ablegen und `photo` darauf setzen.
 export const spotlight = {
   visible: true,
-  eyebrow: 'Head of Sales',
+  eyebrow: 'Hall of Fame',
   firstName: 'Leo',
   lastName: 'Schrage',
   amount: '2.371+',

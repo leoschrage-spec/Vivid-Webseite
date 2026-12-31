@@ -49,7 +49,7 @@ import { site, calculator, quiz, steps, spotlight, statement, freedom, faq, clos
   </section>
 
   {spotlight.visible && (
-    <section class="spotlight section" aria-label="Head of Sales">
+    <section class="spotlight section" aria-label={spotlight.eyebrow}>
       <div class="container spotlight__grid">
         <div class="spotlight__photo reveal">
           {spotlight.photo
