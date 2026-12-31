@@ -104,6 +104,5 @@ export const closing = {
 
 // ---------- Zahlen (schwarzer Abschnitt, zählen beim Scrollen hoch) ----------
 export const stats = [
-  { value: 0, suffix: ' €', label: 'Startkosten für dich' },
   { value: 2, suffix: '', label: 'Onboarding-Termine jeden Monat' },
 ];
