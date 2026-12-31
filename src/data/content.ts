@@ -69,7 +69,6 @@ export const freedom = {
   text: 'Einen Sommer lang Vollgas geben für dein Traumauto – oder mit uns weiter wachsen. Es ist deine Entscheidung.',
   photos: [
     { src: '/lifestyle/chalet.jpg', alt: 'Chalet mit Pool in den Bergen' },
-    { src: '/lifestyle/stadion.jpg', alt: 'Abend im Fußballstadion' },
   ],
 };
 
