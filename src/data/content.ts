@@ -20,11 +20,11 @@ export const hero = {
 };
 
 // ---------- Verdienstrechner ----------
-// ACHTUNG: Platzhalter-Werte! Vor dem Livegang durch echte Provisionen ersetzen.
+// Provision und Reglerbereiche hier anpassen.
 export const calculator = {
   headline: ['Glasfaser verkaufen.', 'Geld verdienen.', 'So einfach ist das.'],
-  commissionPerDeal: 50, // € pro Abschluss – PLATZHALTER
-  deals: { min: 1, max: 10, default: 3, label: 'Abschlüsse pro Tag' },
+  commissionPerDeal: 150, // € pro Abschluss
+  deals: { min: 2, max: 10, default: 3, label: 'Abschlüsse pro Tag' },
   days: { min: 1, max: 6, default: 5, label: 'Tage pro Woche' },
   resultLabel: 'Dein mögliches Monatseinkommen',
   disclaimer: 'Beispielrechnung. Individuelle Ergebnisse variieren.',
