@@ -32,8 +32,8 @@ export const quiz = {
   no: { label: 'Nein', subject: 'Bewerbung – Quereinstieg' },
   // Zweiter Schritt, wenn jemand „Nein“ drückt
   followUp: {
-    fact: 'Keine unserer Führungskräfte hatte jemals einen Monat unter fünfstellig.',
-    question: 'Willst du auch so konstant im Vertrieb werden?',
+    fact: 'Unsere Führungskräfte erzielen 150 bis 200 Neukunden im Monat.',
+    question: 'Ist das etwas, das du anstrebst?',
     yes: { label: 'Ja', subject: 'Bewerbung – Quereinstieg' },
     no: { label: 'Nein' },
   },
