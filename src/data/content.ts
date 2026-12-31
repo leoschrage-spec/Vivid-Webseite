@@ -39,3 +39,19 @@ export const steps = [
   { title: 'Abschließen', text: 'Sie unterschreiben direkt – oder eben nicht. Dann geht’s zur nächsten Tür.' },
   { title: 'Gewinnen', text: 'Du verdienst Provision für jeden Vertrag, den du abschließt – plus Preise aus Wettbewerben den ganzen Sommer über.' },
 ];
+
+// ---------- Top-Verkäufer ----------
+// NUR mit echten Daten und Einverständnis der Person veröffentlichen!
+// Foto als public/team/top.jpg ablegen und `photo` darauf setzen.
+export const spotlight = {
+  visible: true,
+  eyebrow: '[Top-Verkäufer · Sommer 2026]',
+  firstName: '[Vorname]',
+  lastName: '[Nachname]',
+  amount: '[XX.XXX €]',
+  note: '[Provision in X Monaten] · Tatsächliches Ergebnis.',
+  photo: '', // z. B. '/team/top.jpg'
+};
+
+// ---------- Feste Leiste unten ----------
+export const stickyCta = { label: 'Jetzt bewerben', href: '#bewerben' };
