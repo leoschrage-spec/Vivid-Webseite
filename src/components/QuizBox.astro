@@ -1,5 +1,5 @@
 ---
-// Rote Bewerbungs-Box: Frage → (bei „Nein“ Zwischenschritt) → Formular → Danke.
+// Rote Bewerbungs-Box: Frage → Ja: Jahre → Verkauft | Nein: Zwischenschritt → Formular → Danke.
 // Ohne JavaScript öffnen „Ja“/„Nein“ direkt eine Mail.
 import { site, quiz } from '../data/content';
 interface Props { cursor?: boolean }
@@ -10,18 +10,21 @@ const [q1a, q1b] = split(quiz.question);
 const f = quiz.followUp;
 const [q2a, q2b] = split(f.question);
 const fm = quiz.form;
+const [q3a, q3b] = split(quiz.years.question);
+const [q4a, q4b] = split(quiz.sold.question);
 const uid = 'q' + Math.random().toString(36).slice(2, 8);
 ---
 <div class="redbox" data-quiz data-endpoint={site.formEndpoint} data-email={site.jobsEmail}>
   <div class="step" data-step="1">
     <p class="q" data-type><span aria-hidden="true">&gt; </span>{q1a} <span class="nowrap">{q1b}{cursor && <span class="cursor" aria-hidden="true"></span>}</span></p>
     <div class="buttons">
-      <a href={mail(quiz.yes.subject)} data-go="form" data-answer="Erfahrung: Ja">{quiz.yes.label}</a>
+      <a href={mail(quiz.yes.subject)} data-go="years" data-answer="Erfahrung: Ja">{quiz.yes.label}</a>
       <a href={mail(quiz.no.subject)} data-go="2" data-answer="Erfahrung: Nein">{quiz.no.label}</a>
     </div>
   </div>
 
   <div class="step" data-step="2" hidden>
+    <button type="button" class="back" data-back>{quiz.back}</button>
     <p class="fact" data-type>{f.fact}</p>
     <p class="q" data-type><span aria-hidden="true">&gt; </span>{q2a} <span class="nowrap">{q2b}<span class="cursor" aria-hidden="true"></span></span></p>
     <div class="buttons buttons--stack">
@@ -30,7 +33,25 @@ const uid = 'q' + Math.random().toString(36).slice(2, 8);
     </div>
   </div>
 
+  <div class="step" data-step="years" hidden>
+    <button type="button" class="back" data-back>{quiz.back}</button>
+    <p class="q" data-type><span aria-hidden="true">&gt; </span>{q3a} <span class="nowrap">{q3b}<span class="cursor" aria-hidden="true"></span></span></p>
+    <div class="buttons buttons--three">
+      {quiz.years.options.map((o) => <button type="button" data-go="sold" data-answer={`Jahre: ${o}`}>{o}</button>)}
+    </div>
+  </div>
+
+  <div class="step" data-step="sold" hidden>
+    <button type="button" class="back" data-back>{quiz.back}</button>
+    <p class="q" data-type><span aria-hidden="true">&gt; </span>{q4a} <span class="nowrap">{q4b}<span class="cursor" aria-hidden="true"></span></span></p>
+    <div class="buttons buttons--small" role="group" aria-label={quiz.sold.question}>
+      {quiz.sold.options.map((o) => <button type="button" aria-pressed="false" data-pick={o}>{o}</button>)}
+    </div>
+    <button type="button" class="next" data-next disabled>{quiz.sold.next}</button>
+  </div>
+
   <form class="step form" data-step="form" hidden>
+    <button type="button" class="back" data-back>{quiz.back}</button>
     <p class="q" data-type><span aria-hidden="true">&gt; </span>{fm.title}</p>
     <label for={uid + '-n'}>{fm.name}</label>
     <input id={uid + '-n'} name="name" autocomplete="name" required />
@@ -50,19 +71,44 @@ const uid = 'q' + Math.random().toString(36).slice(2, 8);
 <script>
   document.querySelectorAll<HTMLElement>('[data-quiz]').forEach((box) => {
     const steps = [...box.querySelectorAll<HTMLElement>('[data-step]')];
+    steps.forEach((st) => st.setAttribute('tabindex', '-1'));
+    const trail: { step: string; answers: number }[] = [];
     const answers: string[] = [];
+    let current = '1';
     const show = (name: string) => {
-      for (const s of steps) s.hidden = s.dataset.step !== name;
-      const now = steps.find((s) => s.dataset.step === name);
+      current = name;
+      for (const st of steps) st.hidden = st.dataset.step !== name;
+      const now = steps.find((st) => st.dataset.step === name);
       (now?.querySelector<HTMLElement>('input') ?? now)?.focus({ preventScroll: true });
     };
+    const go = (name: string, answer?: string) => {
+      trail.push({ step: current, answers: answers.length });
+      if (answer) answers.push(answer);
+      show(name);
+    };
     box.querySelectorAll<HTMLElement>('[data-go]').forEach((btn) =>
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        if (btn.dataset.answer) answers.push(btn.dataset.answer);
-        show(btn.dataset.go!);
+      btn.addEventListener('click', (e) => { e.preventDefault(); go(btn.dataset.go!, btn.dataset.answer); }),
+    );
+    box.querySelectorAll<HTMLElement>('[data-back]').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const prev = trail.pop();
+        if (!prev) return;
+        answers.length = prev.answers;
+        show(prev.step);
       }),
     );
+    // Mehrfachauswahl „Was hast du verkauft?“
+    const picks = [...box.querySelectorAll<HTMLButtonElement>('[data-pick]')];
+    const next = box.querySelector<HTMLButtonElement>('[data-next]')!;
+    picks.forEach((b) => b.addEventListener('click', () => {
+      b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
+      next.disabled = !picks.some((x) => x.getAttribute('aria-pressed') === 'true');
+    }));
+    next.addEventListener('click', () => {
+      const chosen = picks.filter((x) => x.getAttribute('aria-pressed') === 'true').map((x) => x.dataset.pick);
+      go('form', `Verkauft: ${chosen.join(', ')}`);
+    });
+
     const form = box.querySelector<HTMLFormElement>('form')!;
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -77,16 +123,15 @@ const uid = 'q' + Math.random().toString(36).slice(2, 8);
         const body = `Name: ${data.name}\nE-Mail: ${data.email}\nTelefon: ${data.telefon}\n${data.antworten}`;
         location.href = `mailto:${box.dataset.email}?subject=${encodeURIComponent('Bewerbung – Rückruf')}&body=${encodeURIComponent(body)}`;
       }
+      trail.length = 0;
       show('done');
     });
-    const reset = () => {
-      answers.length = 0;
-      form.reset();
+    box.closest('dialog')?.addEventListener('close', () => {
+      trail.length = 0; answers.length = 0; form.reset();
+      picks.forEach((b) => b.setAttribute('aria-pressed', 'false')); next.disabled = true;
       show('1');
       box.dispatchEvent(new Event('typewriter:reset', { bubbles: true }));
-    };
-    box.closest('dialog')?.addEventListener('close', reset);
-    steps.forEach((s) => s.setAttribute('tabindex', '-1'));
+    });
   });
 </script>
 
@@ -96,11 +141,20 @@ const uid = 'q' + Math.random().toString(36).slice(2, 8);
   .q { text-transform: uppercase; font-size: clamp(1.15rem, 4vw, 1.5rem); letter-spacing: .06em; line-height: 1.35; margin: 0 0 1.5rem; }
   .fact { font-family: var(--display); text-transform: uppercase; font-size: clamp(2rem, 8vw, 3rem); line-height: 1.12; margin: 0 0 1.5rem; color: #fff; }
   [data-step='done'] .fact { margin: 0; }
-  .buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
   .buttons--stack { grid-template-columns: 1fr; }
+  .buttons--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .buttons.buttons--small { gap: .75rem; }
+  .buttons.buttons--small button { min-height: 3.75rem; padding: 0 .5rem; font-size: clamp(1rem, 4.4vw, 1.75rem); }
+  .buttons button[aria-pressed='true'] { background: #fff; color: #000; }
+  .back { display: inline-block; margin: 0 0 1rem; padding: .25rem 0; background: none; border: 0; color: #000; font: inherit; font-size: .75rem; text-transform: uppercase; letter-spacing: .2em; cursor: pointer; }
+  .back:focus-visible { outline: 2px solid #000; outline-offset: 3px; }
+  .next { display: grid; place-items: center; width: 100%; min-height: 4.25rem; margin-top: 1rem; background: #000; color: #fff; border: 0; font-family: var(--display); font-size: clamp(1.75rem, 7vw, 2.5rem); text-transform: uppercase; cursor: pointer; }
+  .next:disabled { background: rgba(0, 0, 0, .35); color: rgba(255, 255, 255, .55); cursor: not-allowed; }
+  .next:focus-visible { outline: 3px solid #000; outline-offset: 3px; }
   .buttons a, .buttons button, .submit { display: grid; place-items: center; min-height: 5rem; padding: 0 1rem; background: #000; color: #fff; border: 0; text-decoration: none; text-transform: uppercase; font-family: var(--display); font-size: clamp(2rem, 8vw, 3rem); line-height: 1; cursor: pointer; transition: color .15s ease; }
-  .buttons--stack button { font-size: clamp(1.75rem, 7vw, 2.5rem); min-height: 4.5rem; }
-  @media (hover: hover) { .buttons a:hover, .buttons button:hover, .submit:hover { color: var(--accent); } }
+  .buttons.buttons--stack button { font-size: clamp(1.75rem, 7vw, 2.5rem); min-height: 4.5rem; }
+  @media (hover: hover) { .buttons a:hover, .buttons button:not([aria-pressed='true']):hover, .submit:hover, .next:enabled:hover { color: var(--accent); } }
   .buttons a:focus-visible, .buttons button:focus-visible, .submit:focus-visible { outline: 3px solid #000; outline-offset: 3px; }
 
   .form { display: grid; }

@@ -39,6 +39,14 @@ export const quiz = {
     yes: 'Ich strebe das an',
     no: 'Scheint unerreichbar',
   },
+  // Nach „Ja“: Erfahrung in Jahren, dann was verkauft wurde (Mehrfachauswahl)
+  years: { question: 'Wie viele Jahre Erfahrung?', options: ['1', '2', '3+'] },
+  sold: {
+    question: 'Was hast du verkauft?',
+    options: ['Versicherungen', 'Glasfaser', 'Door-to-Door', 'Solar', 'Immobilien'],
+    next: 'Weiter →',
+  },
+  back: '← Zurück',
   // Formular – kommt nach jeder Antwort
   form: {
     title: 'Deine Daten. Wir rufen dich an.',
