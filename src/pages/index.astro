@@ -39,7 +39,7 @@ import { site, calculator, quiz, steps, spotlight, statement, freedom, faq, clos
     <div class="container">
       <dl class="stats__list">
         {stats.map((st) => (
-          <div class="reveal">
+          <div>
             <dd><span data-count={st.value}>{st.value.toLocaleString('de-DE')}</span>{st.suffix}</dd>
             <dt>{st.label}</dt>
           </div>
@@ -358,6 +358,24 @@ import { site, calculator, quiz, steps, spotlight, statement, freedom, faq, clos
       }
     }, { rootMargin: '0px 0px -8% 0px' });
     document.querySelectorAll('.reveal').forEach((el) => seen.observe(el));
+    // Sicherheitsnetz (z. B. iPhone: Tastatur lässt die Seite springen, das Einblenden wird übersprungen):
+    // alles, was im oder über dem Bildschirm liegt, wird auf jeden Fall sichtbar.
+    let queued = false;
+    const sweep = () => {
+      queued = false;
+      document.querySelectorAll<HTMLElement>('.reveal:not(.in)').forEach((el) => {
+        if (el.getBoundingClientRect().top < innerHeight) {
+          el.classList.add('in');
+          el.querySelectorAll<HTMLElement>('[data-count]').forEach((c) => { c.textContent = Number(c.dataset.count).toLocaleString('de-DE'); });
+          seen.unobserve(el);
+        }
+      });
+    };
+    const later = () => { if (!queued) { queued = true; requestAnimationFrame(sweep); } };
+    ['scroll', 'resize', 'focusout', 'pageshow'].forEach((ev) => addEventListener(ev, later, { passive: true }));
+    visualViewport?.addEventListener('resize', later);
+    document.getElementById('apply')?.addEventListener('close', later);
+    setTimeout(sweep, 2500);
   }
 </script>
 
