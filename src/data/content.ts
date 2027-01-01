@@ -74,7 +74,7 @@ export const quiz = {
 // ---------- So läuft's (4 Schritte) ----------
 export const steps = [
   { title: 'Lernen', text: 'Wir bringen dir alles bei, bevor du an deiner ersten Tür klingelst. Keine Verkaufserfahrung nötig.' },
-  { title: 'Klingeln', text: 'Du bekommst ein Wohngebiet. Du sprichst mit den Menschen dort.' },
+  { title: 'Klingeln', text: 'Du bekommst ein Wohngebiet mit Leads. Du sprichst mit den Menschen dort.' },
   { title: 'Abschließen', text: 'Sie unterschreiben direkt – oder eben nicht. Dann geht’s zur nächsten Tür.' },
   { title: 'Ernten', text: 'Du verdienst Provision für jeden Vertrag, den du abschließt – plus Preise aus Wettbewerben den ganzen Sommer über.' },
 ];
